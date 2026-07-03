@@ -130,7 +130,7 @@
                 <div class="relative text-center">
                     <div class="w-16 h-16 bg-gradient-to-br from-[#0066FF] to-[#FF6B00] rounded-2xl flex items-center justify-center text-3xl font-bold mx-auto mb-6 shadow-xl shadow-[#0066FF]/30">3</div>
                     <h3 class="text-2xl font-bold mb-3">Dostajesz kontakt</h3>
-                    <p class="text-gray-400">Od razu SMS z telefonem do kierowcy. Dogadujesz szczegóły i cenę bezpośrednio.</p>
+                    <p class="text-gray-400">Od razu SMS z telefonem do kierowcy. Dogadujecie szczegóły i cenę bezpośrednio.</p>
                 </div>
             </div>
         </div>
@@ -319,43 +319,40 @@
             });
         });
 
-        // TUTAJ WKLEJ SWÓJ LINK Z GOOGLE SHEETS CSV
-        const SHEET_URL = 'https://docs.google.com/spreadsheets/d/TWOJ_ID_ARKUSZA/gviz/tq?tqx=out:csv';
+        const SHEET_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQ621Ph8EhjN_UGj6esrRbI4yRwWNwxbxoJ4nMZVv0r4T6DIK54DB7bI5cxlazjlxfOcCLO_5IMmh1J/pub?output=csv';
 
         async function ladujZlecenia() {
             const kontener = document.getElementById('zlecenia-lista');
             try {
                 const response = await fetch(SHEET_URL);
                 const csvText = await response.text();
-                const rows = csvText.split('\n').map(row => row.split(','));
-                const headers = rows[0];
-                const zlecenia = rows.slice(1).filter(row => row[0] && row[8] === 'aktywne').map(row => {
-                    const obj = {};
-                    headers.forEach((h, i) => obj[h.trim()] = row[i]?.trim());
-                    return obj;
-                });
+                const wiersze = csvText.split('\n').map(w => w.split(','));
+                const naglowki = wiersze[0];
+                const dane = wiersze.slice(1).filter(w => w[0] && w[8] === 'aktywne');
 
-                if (zlecenia.length === 0) {
+                if (dane.length === 0) {
                     kontener.innerHTML = '<div class="bg-white/5 border border-white/10 rounded-2xl p-8 text-center text-gray-500">Brak aktywnych zleceń. Wróć później.</div>';
                     return;
                 }
 
-                kontener.innerHTML = zlecenia.map(z => `
+                kontener.innerHTML = dane.map(z => {
+                    const [skad, dokad, kiedy, naczepa, telefon, email, id] = z;
+                    return `
                     <div class="bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-6 hover:bg-white/10 hover:border-[#0066FF]/50 transition-all duration-300">
                         <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
                             <div class="flex-1">
                                 <div class="flex items-center gap-3 mb-2">
                                     <i data-lucide="map-pin" class="w-5 h-5 text-[#0066FF]"></i>
-                                    <span class="text-xl font-bold">${z.skad} → ${z.dokad}</span>
+                                    <span class="text-xl font-bold">${skad} → ${dokad}</span>
                                 </div>
                                 <div class="flex flex-wrap gap-4 text-sm text-gray-400">
                                     <span class="flex items-center gap-1">
                                         <i data-lucide="calendar" class="w-4 h-4"></i>
-                                        ${z.kiedy}
+                                        ${kiedy}
                                     </span>
                                     <span class="flex items-center gap-1">
                                         <i data-lucide="truck" class="w-4 h-4"></i>
-                                        ${z.naczepa}
+                                        ${naczepa}
                                     </span>
                                 </div>
                             </div>
@@ -364,7 +361,7 @@
                                     <div class="text-sm text-gray-500">Dane kontaktowe</div>
                                     <div class="text-2xl font-bold text-gray-600 blur-sm select-none">+48 XXX XXX XXX</div>
                                 </div>
-                                <button onclick="odblokuj('${z.id}', '${z.skad}', '${z.dokad}')"
+                                <button onclick="odblokuj('${id}', '${skad}', '${dokad}')"
                                         class="bg-gradient-to-r from-[#0066FF] to-[#FF6B00] px-6 py-3 rounded-xl font-bold hover:shadow-xl hover:shadow-[#0066FF]/30 hover:scale-105 transition-all duration-300 flex items-center justify-center gap-2">
                                     <i data-lucide="unlock" class="w-5 h-5"></i>
                                     Odblokuj za 10%
@@ -372,12 +369,23 @@
                             </div>
                         </div>
                     </div>
-                `).join('');
+                `}).join('');
                 lucide.createIcons();
             } catch (err) {
-                kontener.innerHTML = '<div class="bg-red-500/10 border border-red-500/30 rounded-2xl p-6 text-center text-red-400">Błąd ładowania zleceń. Sprawdź link do arkusza.</div>';
+                kontener.innerHTML = '<div class="bg-red-500/10 border border-red-500/30 rounded-2xl p-6 text-center text-red-400">Błąd ładowania zleceń. Spróbuj odświeżyć.</div>';
+                console.error(err);
             }
         }
 
         function odblokuj(id, skad, dokad) {
-            const wiadomosc = `Cześć! Chcę odblokować kontakt do kierowcy: ${skad} → ${dokad}. Wpłacam 10% BLIK na 576348632. ID zlecenia: ${
+            const wiadomosc = `Cześć! Chcę odblokować kontakt do kierowcy: ${skad} → ${dokad}. Wpłacam 10% BLIK na 576348632. ID zlecenia: ${id}`;
+            const url = `https://wa.me/48576348632?text=${encodeURIComponent(wiadomosc)}`;
+            window.open(url, '_blank');
+        }
+
+        ladujZlecenia();
+        setInterval(ladujZlecenia, 30000);
+    </script>
+
+</body>
+</html>
