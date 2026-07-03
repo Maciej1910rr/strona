@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Studio Styl Radom | Nowoczesny Salon Fryzjerski Damsko-Męski</title>
-<meta name="description" content="Studio Styl Radom - nowoczesny salon fryzjerski damsko-męski. Profesjonalne strzyżenie, koloryzacja, stylizacja. Umów wizytę online!">
+<title>Studio Styl Radom | Salon Fryzjerski Damsko-Męski</title>
+<meta name="description" content="Studio Styl Radom - nowoczesny salon fryzjerski damsko-męski. Strzyżenie, koloryzacja, balayage, barber. Umów wizytę online!">
 <script src="https://cdn.tailwindcss.com"></script>
 <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -23,23 +23,23 @@
         overflow-x: hidden;
     }
     h1, h2, h3, h4 { font-family: 'Playfair Display', serif; }
-   .gradient-gold {
+  .gradient-gold {
         background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%);
         -webkit-background-clip: text;
         -webkit-text-fill-color: transparent;
         background-clip: text;
     }
-   .btn-gold {
+  .btn-gold {
         background: linear-gradient(135deg, var(--gold) 0%, #B8941F 100%);
         transition: all 0.3s ease;
         position: relative;
         overflow: hidden;
     }
-   .btn-gold:hover {
+  .btn-gold:hover {
         transform: translateY(-2px);
         box-shadow: 0 10px 30px rgba(212, 175, 55, 0.4);
     }
-   .btn-gold::before {
+  .btn-gold::before {
         content: '';
         position: absolute;
         top: 0;
@@ -49,13 +49,13 @@
         background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
         transition: left 0.5s;
     }
-   .btn-gold:hover::before { left: 100%; }
-   .glass-card {
+  .btn-gold:hover::before { left: 100%; }
+  .glass-card {
         background: rgba(21, 21, 21, 0.6);
         backdrop-filter: blur(10px);
         border: 1px solid rgba(212, 175, 55, 0.2);
     }
-   .nav-scrolled {
+  .nav-scrolled {
         background: rgba(10, 10, 10, 0.95);
         backdrop-filter: blur(20px);
         box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
@@ -64,17 +64,13 @@
         from { opacity: 0; transform: translateY(30px); }
         to { opacity: 1; transform: translateY(0); }
     }
-   .animate-on-scroll {
+  .animate-on-scroll {
         opacity: 0;
         transition: opacity 0.6s ease, transform 0.6s ease;
     }
-   .animate-on-scroll.visible { animation: fadeInUp 0.8s ease forwards; }
-   .gallery-item {
-        position: relative;
-        overflow: hidden;
-        cursor: pointer;
-    }
-   .gallery-item::after {
+  .animate-on-scroll.visible { animation: fadeInUp 0.8s ease forwards; }
+  .gallery-item { position: relative; overflow: hidden; cursor: pointer; }
+  .gallery-item::after {
         content: '';
         position: absolute;
         inset: 0;
@@ -82,10 +78,10 @@
         opacity: 0;
         transition: opacity 0.3s ease;
     }
-   .gallery-item:hover::after { opacity: 1; }
-   .gallery-item img { transition: transform 0.5s ease; }
-   .gallery-item:hover img { transform: scale(1.1); }
-   .service-card:hover {
+  .gallery-item:hover::after { opacity: 1; }
+  .gallery-item img { transition: transform 0.5s ease; }
+  .gallery-item:hover img { transform: scale(1.1); }
+  .service-card:hover {
         border-color: var(--gold);
         transform: translateY(-5px);
     }
@@ -94,11 +90,11 @@
         border-color: var(--gold)!important;
         box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.1);
     }
-   .mobile-menu {
+  .mobile-menu {
         transform: translateX(100%);
         transition: transform 0.3s ease;
     }
-   .mobile-menu.open { transform: translateX(0); }
+  .mobile-menu.open { transform: translateX(0); }
 </style>
 </head>
 <body>
@@ -122,9 +118,7 @@
                 <a href="#contact" class="hover:text-[#D4AF37] transition-colors">Kontakt</a>
                 <a href="#booking" class="btn-gold text-black font-semibold px-6 py-2.5 rounded-full">Umów wizytę</a>
             </div>
-            <button id="mobile-menu-btn" class="lg:hidden text-white">
-                <i data-lucide="menu" class="w-7 h-7"></i>
-            </button>
+            <button id="mobile-menu-btn" class="lg:hidden text-white"><i data-lucide="menu" class="w-7 h-7"></i></button>
         </div>
     </div>
 </nav>
@@ -223,6 +217,7 @@
                     <div class="service-card glass-card p-6 rounded-xl transition-all duration-300"><div class="flex justify-between items-start mb-2"><h4 class="font-semibold text-lg">Upięcie Okolicznościowe</h4><span class="text-[#D4AF37] font-bold text-xl whitespace-nowrap ml-4">150-250 zł</span></div><p class="text-gray-400 text-sm">Ślub, wesele, studniówka - kreacja na zamówienie</p></div>
                     <div class="service-card glass-card p-6 rounded-xl transition-all duration-300"><div class="flex justify-between items-start mb-2"><h4 class="font-semibold text-lg">Botox do Włosów</h4><span class="text-[#D4AF37] font-bold text-xl whitespace-nowrap ml-4">200 zł</span></div><p class="text-gray-400 text-sm">Regeneracja i odbudowa struktury włosa</p></div>
                 </div>
+            </div>
             <div class="animate-on-scroll">
                 <div class="flex items-center gap-3 mb-8"><i data-lucide="mars" class="w-8 h-8 text-[#D4AF37]"></i><h3 class="text-3xl font-bold">Usługi Męskie</h3></div>
                 <div class="space-y-4">
@@ -301,4 +296,5 @@
                     <div class="flex gap-4"><div class="flex-shrink-0 w-12 h-12 rounded-full bg-[#D4AF37]/10 flex items-center justify-center"><i data-lucide="instagram" class="w-6 h-6 text-[#D4AF37]"></i></div><div><h4 class="font-semibold mb-1">Social Media</h4><div class="flex gap-3 mt-2"><a href="#" class="text-gray-300 hover:text-[#D4AF37] transition-colors"><i data-lucide="instagram" class="w-5 h-5"></i></a><a href="#" class="text-gray-300 hover:text-[#D4AF37] transition-colors"><i data-lucide="facebook" class="w-5 h-5"></i></a><a href="#" class="text-gray-300 hover:text-[#D4AF37] transition-colors"><i data-lucide="tiktok" class="w-5 h-5"></i></a></div></div></div>
                 </div>
             </div>
-            <div
+            <div class="animate-on-scroll">
+                <form id="booking-form" class="glass-card p-8 rounded-2xl">
