@@ -3,230 +3,404 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Studio Glamour Hair - Demo Petarda</title>
+<title>Studio Glamour Hair - Profesjonalny Salon Fryzjerski</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;900&display=swap" rel="stylesheet">
 <style>
     * {margin: 0; padding: 0; box-sizing: border-box;}
     :root {
         --pink: #ff3d99;
-        --dark: #1a1a1a;
+        --dark: #0f0f0f;
+        --dark2: #1a1a1a;
         --gold: #d4af37;
-        --light: #f8f8f8;
+        --green: #25D366;
     }
+    html {scroll-behavior: smooth;}
     body {
         font-family: 'Poppins', sans-serif;
         background: var(--dark);
         color: white;
         line-height: 1.6;
     }
-   .container {max-width: 1200px; margin: 0 auto; padding: 0 20px;}
+  .container {max-width: 1200px; margin: 0 auto; padding: 0 20px;}
 
-    /* Hero */
-   .hero {
+    /* PANEL INFO DLA FRYZJERKI */
+  .info-fryzjerka {
+        background: linear-gradient(135deg, #1a1a1a, #252525);
+        border: 2px solid var(--pink);
+        padding: 30px;
+        border-radius: 15px;
+        margin: 40px 0;
+        position: relative;
+    }
+  .info-fryzjerka::before {
+        content: 'INFORMACJE DLA WŁAŚCICIELKI SALONU';
+        position: absolute;
+        top: -12px;
+        left: 30px;
+        background: var(--pink);
+        padding: 5px 15px;
+        font-size: 0.8rem;
+        font-weight: 700;
+        border-radius: 5px;
+    }
+  .info-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 20px;
+        margin-top: 10px;
+    }
+  .info-box {
+        background: #0f0f0f;
+        padding: 20px;
+        border-radius: 10px;
+        border-left: 3px solid var(--gold);
+    }
+  .info-box h4 {color: var(--gold); margin-bottom: 10px; font-size: 1rem;}
+  .info-box p {font-size: 0.9rem; opacity: 0.8;}
+  .info-box strong {color: var(--pink);}
+
+    /* NAV */
+    nav {
+        position: fixed;
+        top: 0;
+        width: 100%;
+        background: rgba(15,15,15,0.95);
+        backdrop-filter: blur(10px);
+        z-index: 100;
+        padding: 15px 0;
+        border-bottom: 1px solid #222;
+    }
+    nav.container {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+  .logo {font-size: 1.5rem; font-weight: 900; color: var(--pink);}
+  .logo span {color: var(--gold);}
+    nav a {
+        color: white;
+        text-decoration: none;
+        margin-left: 25px;
+        font-weight: 500;
+        transition: 0.3s;
+    }
+    nav a:hover {color: var(--pink);}
+
+    /* HERO */
+  .hero {
         min-height: 100vh;
-        background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1560066984-138dadb4c035?w=1600') center/cover;
+        background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.8)), url('https://images.unsplash.com/photo-1560066984-138dadb4c035?w=1600&q=80') center/cover;
         display: flex;
         align-items: center;
         text-align: center;
+        padding-top: 80px;
     }
-   .hero h1 {font-size: 3.5rem; margin-bottom: 10px; color: var(--pink);}
-   .hero p {font-size: 1.3rem; margin-bottom: 30px; opacity: 0.9;}
-   .btn {
+  .hero h1 {
+        font-size: 4rem;
+        margin-bottom: 10px;
+        color: white;
+        font-weight: 900;
+        text-shadow: 0 5px 20px rgba(0,0,0,0.5);
+    }
+  .hero h1 span {color: var(--pink);}
+  .hero p {font-size: 1.3rem; margin-bottom: 40px; opacity: 0.9;}
+  .btn {
         background: var(--pink);
         color: white;
-        padding: 15px 40px;
+        padding: 18px 45px;
         border: none;
         border-radius: 50px;
         font-size: 1.1rem;
-        font-weight: 600;
+        font-weight: 700;
         cursor: pointer;
         transition: 0.3s;
         text-decoration: none;
         display: inline-block;
+        text-transform: uppercase;
     }
-   .btn:hover {transform: translateY(-3px); box-shadow: 0 10px 25px rgba(255,61,153,0.4);}
+  .btn:hover {transform: translateY(-4px); box-shadow: 0 15px 30px rgba(255,61,153,0.4);}
+  .btn-small {padding: 10px 25px; font-size: 0.9rem;}
 
-    /* Sekcje */
-    section {padding: 80px 0;}
-    h2 {text-align: center; font-size: 2.5rem; margin-bottom: 50px; color: var(--pink);}
-    h2 span {color: var(--gold);}
+    /* SEKCJE */
+    section {padding: 100px 0;}
+    h2 {text-align: center; font-size: 3rem; margin-bottom: 20px; font-weight: 900;}
+    h2 span {color: var(--pink);}
+  .subtitle {text-align: center; opacity: 0.7; margin-bottom: 60px; font-size: 1.1rem;}
 
-    /* Usługi */
-   .uslugi {
+    /* USŁUGI */
+  .uslugi {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+        gap: 30px;
+    }
+  .karta {
+        background: var(--dark2);
+        border-radius: 20px;
+        padding: 40px 30px;
+        border: 1px solid #2a2a2a;
+        transition: 0.4s;
+        position: relative;
+        overflow: hidden;
+    }
+  .karta::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 4px;
+        background: linear-gradient(90deg, var(--pink), var(--gold));
+        transform: scaleX(0);
+        transition: 0.4s;
+    }
+  .karta:hover {transform: translateY(-15px); border-color: var(--pink);}
+  .karta:hover::before {transform: scaleX(1);}
+  .karta h3 {color: var(--gold); margin-bottom: 15px; font-size: 1.6rem;}
+  .karta p {opacity: 0.8; margin-bottom: 20px;}
+  .cena {font-size: 2.5rem; color: var(--pink); font-weight: 900; margin: 20px 0 5px 0;}
+  .czas {opacity: 0.6; font-size: 0.9rem;}
+
+    /* GALERIA */
+  .galeria-section {background: var(--dark2);}
+  .galeria {
         display: grid;
         grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-        gap: 30px;
+        gap: 20px;
     }
-   .karta {
-        background: #252525;
-        border-radius: 15px;
-        padding: 30px;
-        border: 1px solid #333;
-        transition: 0.3s;
-    }
-   .karta:hover {transform: translateY(-10px); border-color: var(--pink);}
-   .karta h3 {color: var(--gold); margin-bottom: 15px; font-size: 1.5rem;}
-   .cena {font-size: 2rem; color: var(--pink); font-weight: 700; margin: 15px 0;}
-   .czas {opacity: 0.7; font-size: 0.9rem;}
-
-    /* Galeria */
-   .galeria {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-        gap: 15px;
-    }
-   .galeria img {
+  .galeria img {
         width: 100%;
-        height: 300px;
+        height: 350px;
         object-fit: cover;
-        border-radius: 10px;
-        transition: 0.3s;
+        border-radius: 15px;
+        transition: 0.4s;
+        cursor: pointer;
     }
-   .galeria img:hover {transform: scale(1.05);}
+  .galeria img:hover {transform: scale(1.05); box-shadow: 0 20px 40px rgba(0,0,0,0.6);}
 
-    /* Opinie */
-   .opinie {background: #252525;}
-   .opinia-grid {
+    /* OPINIE */
+  .opinia-grid {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
         gap: 30px;
     }
-   .opinia {
-        background: var(--dark);
-        padding: 25px;
-        border-radius: 10px;
-        border-left: 4px solid var(--pink);
-    }
-   .stars {color: var(--gold); margin-bottom: 10px;}
-
-    /* Formularz */
-   .rezerwacja {background: linear-gradient(135deg, #252525, #1a1a1a);}
-    form {
-        max-width: 600px;
-        margin: 0 auto;
-        background: #1a1a1a;
-        padding: 40px;
+  .opinia {
+        background: var(--dark2);
+        padding: 35px;
         border-radius: 15px;
-        border: 1px solid #333;
+        border-left: 5px solid var(--pink);
     }
-   .form-group {margin-bottom: 20px;}
-    label {display: block; margin-bottom: 8px; color: var(--gold); font-weight: 500;}
-    input, select {
+  .stars {color: var(--gold); margin-bottom: 15px; font-size: 1.2rem;}
+  .opinia p {font-style: italic; margin-bottom: 20px; font-size: 1.05rem;}
+  .opinia strong {color: var(--pink);}
+
+    /* REZERWACJA */
+  .rezerwacja {background: linear-gradient(135deg, #1a1a1a, #0f0f0f);}
+    form {
+        max-width: 700px;
+        margin: 0 auto;
+        background: #0f0f0f;
+        padding: 50px;
+        border-radius: 20px;
+        border: 1px solid #2a2a2a;
+        box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+    }
+  .form-row {display: grid; grid-template-columns: 1fr 1fr; gap: 20px;}
+  .form-group {margin-bottom: 25px;}
+    label {
+        display: block;
+        margin-bottom: 10px;
+        color: var(--gold);
+        font-weight: 600;
+        font-size: 0.95rem;
+    }
+    input, select, textarea {
         width: 100%;
-        padding: 12px;
-        background: #252525;
-        border: 1px solid #444;
-        border-radius: 8px;
+        padding: 15px;
+        background: var(--dark2);
+        border: 2px solid #333;
+        border-radius: 10px;
         color: white;
         font-size: 1rem;
+        font-family: 'Poppins', sans-serif;
+        transition: 0.3s;
     }
-    input:focus, select:focus {outline: none; border-color: var(--pink);}
-
-    /* Stopka */
-    footer {
-        background: #111;
-        padding: 40px 0;
-        text-align: center;
-        border-top: 1px solid #333;
+    input:focus, select:focus, textarea:focus {
+        outline: none;
+        border-color: var(--pink);
+        background: #222;
     }
-   .social a {
-        color: var(--pink);
-        margin: 0 15px;
-        font-size: 1.5rem;
-        text-decoration: none;
-    }
-
-    /* Popup SMS */
-   .popup {
-        position: fixed;
-        top: 20px;
-        right: 20px;
-        background: #25D366;
-        color: white;
-        padding: 15px 25px;
+  .sms-info {
+        background: rgba(37, 211, 102, 0.1);
+        border: 1px solid var(--green);
+        padding: 15px;
         border-radius: 10px;
-        display: none;
-        z-index: 999;
-        animation: slideIn 0.5s;
+        margin-top: 20px;
+        font-size: 0.9rem;
+        text-align: center;
     }
+
+    /* STOPKA */
+    footer {
+        background: #080808;
+        padding: 60px 0 30px 0;
+        text-align: center;
+        border-top: 1px solid #222;
+    }
+    footer h3 {color: var(--pink); margin-bottom: 20px; font-size: 2rem;}
+  .kontakt-grid {
+        display: flex;
+        justify-content: center;
+        gap: 40px;
+        margin: 30px 0;
+        flex-wrap: wrap;
+    }
+  .kontakt-item {opacity: 0.8;}
+  .kontakt-item strong {color: var(--gold); display: block; margin-bottom: 5px;}
+
+    /* POPUP SMS */
+  .popup {
+        position: fixed;
+        top: 100px;
+        right: 20px;
+        background: var(--green);
+        color: white;
+        padding: 20px 30px;
+        border-radius: 15px;
+        display: none;
+        z-index: 9999;
+        box-shadow: 0 10px 40px rgba(37, 211, 102, 0.4);
+        animation: slideIn 0.5s;
+        max-width: 350px;
+    }
+  .popup strong {display: block; margin-bottom: 5px;}
     @keyframes slideIn {
-        from {transform: translateX(400px);}
-        to {transform: translateX(0);}
+        from {transform: translateX(400px); opacity: 0;}
+        to {transform: translateX(0); opacity: 1;}
     }
 
     @media (max-width: 768px) {
-       .hero h1 {font-size: 2.2rem;}
-        section {padding: 50px 0;}
+    .hero h1 {font-size: 2.5rem;}
+        h2 {font-size: 2.2rem;}
+        section {padding: 60px 0;}
+    .form-row {grid-template-columns: 1fr;}
+        nav a {display: none;}
+        form {padding: 30px 20px;}
+    .kontakt-grid {flex-direction: column; gap: 20px;}
     }
 </style>
 </head>
 <body>
 
-<div class="popup" id="popup">✅ SMS z potwierdzeniem wysłany na podany numer!</div>
+<div class="popup" id="popup">
+    <strong>✅ REZERWACJA POTWIERDZONA</strong>
+    <span id="popupText">SMS z potwierdzeniem został wysłany</span>
+</div>
+
+<nav>
+    <div class="container">
+        <div class="logo">GLAMOUR<span>HAIR</span></div>
+        <div>
+            <a href="#uslugi">Usługi</a>
+            <a href="#galeria">Galeria</a>
+            <a href="#opinie">Opinie</a>
+            <a href="#rezerwacja" class="btn btn-small">Umów wizytę</a>
+        </div>
+    </div>
+</nav>
 
 <section class="hero">
     <div class="container">
-        <h1>Studio Glamour Hair</h1>
-        <p>Twoje włosy zasługują na petardę. My ją odpalamy codziennie.</p>
-        <a href="#rezerwacja" class="btn">Umów wizytę online</a>
+        <h1>Piękno Włosów <span>To Nasza Pasja</span></h1>
+        <p>Studio Glamour Hair - profesjonalne koloryzacje, strzyżenia i pielęgnacja w Radomiu</p>
+        <a href="#rezerwacja" class="btn">Zarezerwuj termin online</a>
     </div>
 </section>
 
-<section>
+<!-- PANEL INFO DLA FRYZJERKI -->
+<section style="padding: 60px 0 0 0; background: var(--dark);">
+    <div class="container">
+        <div class="info-fryzjerka">
+            <div class="info-grid">
+                <div class="info-box">
+                    <h4>📱 System powiadomień SMS</h4>
+                    <p>Po rezerwacji klientka otrzymuje <strong>automatyczny SMS z potwierdzeniem</strong>. Ty dostajesz osobny SMS z danymi wizyty. Koniec z zapomnianymi terminami.</p>
+                </div>
+                <div class="info-box">
+                    <h4>📅 Kontrola nad kalendarzem</h4>
+                    <p>System automatycznie blokuje niedziele i daty wsteczne. <strong>Pełna lista rezerwacji</strong> dostępna w konsoli przeglądarki F12.</p>
+                </div>
+                <div class="info-box">
+                    <h4>💰 Korzyści dla salonu</h4>
+                    <p>Mniej nieodebranych telefonów. <strong>Automatyczne przypomnienie SMS</strong> dzień przed wizytą zmniejsza liczbę nieobecności.</p>
+                </div>
+                <div class="info-box">
+                    <h4>🔧 Aktywacja SMS-ów</h4>
+                    <p>Aby włączyć prawdziwe SMS-y, podłącz API w linii 478 kodu. <strong>Obecnie działa w trybie demonstracyjnym</strong> - podgląd w konsoli.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="uslugi">
     <div class="container">
         <h2>Nasze <span>Usługi</span></h2>
+        <p class="subtitle">Pracujemy wyłącznie na profesjonalnych kosmetykach L'Oréal Professionnel, Goldwell, Olaplex</p>
         <div class="uslugi">
             <div class="karta">
-                <h3>Strzyżenie Damskie</h3>
-                <p>Precyzyjne cięcie + modelowanie + konsultacja</p>
-                <div class="cena">120 zł</div>
-                <div class="czas">⏱ 60 min</div>
+                <h3>Strzyżenie Premium</h3>
+                <p>Konsultacja, analiza kształtu twarzy, mycie, precyzyjne cięcie, modelowanie i dobór kosmetyków do domu.</p>
+                <div class="cena">140 zł</div>
+                <div class="czas">⏱ 75 min</div>
             </div>
             <div class="karta">
-                <h3>Koloryzacja Premium</h3>
-                <p>Balayage, ombre, sombre. Farby L'Oréal & Goldwell</p>
-                <div class="cena">od 280 zł</div>
-                <div class="czas">⏱ 180 min</div>
+                <h3>Koloryzacja Ekspercka</h3>
+                <p>Balayage, AirTouch, Sombre. Kompleksowa koloryzacja z regeneracją Olaplex w cenie zabiegu.</p>
+                <div class="cena">od 320 zł</div>
+                <div class="czas">⏱ 3-4h</div>
             </div>
             <div class="karta">
-                <h3>Keratin Botox</h3>
-                <p>Wygładzenie, odżywienie, blask na 3 miesiące</p>
-                <div class="cena">350 zł</div>
-                <div class="czas">⏱ 120 min</div>
+                <h3>Terapia Keratynowa</h3>
+                <p>Zaawansowane wygładzanie i odbudowa. Efekt jedwabistych, lśniących włosów do 4 miesięcy.</p>
+                <div class="cena">390 zł</div>
+                <div class="czas">⏱ 2.5h</div>
             </div>
         </div>
     </div>
 </section>
 
-<section style="background:#252525;">
+<section id="galeria" class="galeria-section">
     <div class="container">
-        <h2>Nasze <span>Metamorfozy</span></h2>
+        <h2>Galeria <span>Metamorfoz</span></h2>
+        <p class="subtitle">Realne efekty naszych prac. Każda klientka to indywidualne podejście</p>
         <div class="galeria">
-            <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=500" alt="Metamorfoza 1">
-            <img src="https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?w=500" alt="Metamorfoza 2">
-            <img src="https://images.unsplash.com/photo-1605497788044-5a32c7078486?w=500" alt="Metamorfoza 3">
-            <img src="https://images.unsplash.com/photo-1580618672591-eb180b1a973f?w=500" alt="Metamorfoza 4">
+            <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=600&q=80" alt="Koloryzacja blond">
+            <img src="https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?w=600&q=80" alt="Strzyżenie bob">
+            <img src="https://images.unsplash.com/photo-1605497788044-5a32c7078486?w=600&q=80" alt="Efekt po keratynie">
+            <img src="https://images.unsplash.com/photo-1580618672591-eb180b1a973f?w=600&q=80" alt="Koloryzacja rudości">
         </div>
     </div>
 </section>
 
-<section class="opinie">
+<section id="opinie">
     <div class="container">
-        <h2>Klientki <span>Mówią</span></h2>
+        <h2>Opinie <span>Klientek</span></h2>
+        <p class="subtitle">Ocena 4.9/5 na Booksy i Google. Dziękujemy za zaufanie</p>
         <div class="opinia-grid">
             <div class="opinia">
                 <div class="stars">★★★★★</div>
-                <p>"W końcu ktoś kto wie co robi z blondem. Wyszłam i się popłakałam ze szczęścia."</p>
-                <strong>- Kasia, 28l</strong>
+                <p>"Profesjonalne podejście od pierwszej minuty. W końcu ktoś zrozumiał, o jaki odcień blondu mi chodziło. Wrócę na pewno."</p>
+                <strong>- Katarzyna, Radom</strong>
             </div>
             <div class="opinia">
                 <div class="stars">★★★★★</div>
-                <p>"Rezerwacja przez stronę to złoto. Dostałam SMS z przypomnieniem dzień przed. Profeska!"</p>
-                <strong>- Marta, 34l</strong>
+                <p>"Rezerwacja online i przypomnienie SMS to ogromne ułatwienie. Sam zabieg keratynowy wykonany perfekcyjnie."</p>
+                <strong>- Marta</strong>
             </div>
             <div class="opinia">
                 <div class="stars">★★★★★</div>
-                <p>"Najlepszy keratin w Radomiu. Włosy jak tafla. Wracam co 3 miechy."</p>
-                <strong>- Ola, 31l</strong>
+                <p>"Najlepszy salon w mieście. Pełen profesjonalizm, świetna atmosfera i włosy jak z okładki magazynu."</p>
+                <strong>- Aleksandra</strong>
             </div>
         </div>
     </div>
@@ -234,65 +408,90 @@
 
 <section id="rezerwacja" class="rezerwacja">
     <div class="container">
-        <h2>Zarezerwuj <span>Termin</span></h2>
+        <h2>Rezerwacja <span>Online</span></h2>
+        <p class="subtitle">Wybierz dogodny termin. Potwierdzenie otrzymasz SMS-em</p>
         <form id="bookingForm">
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Imię i nazwisko *</label>
+                    <input type="text" id="name" required placeholder="np. Anna Nowak">
+                </div>
+                <div class="form-group">
+                    <label>Numer telefonu *</label>
+                    <input type="tel" id="phone" required placeholder="np. 602123456" pattern="[0-9]{9}">
+                </div>
             <div class="form-group">
-                <label>Imię i nazwisko</label>
-                <input type="text" id="name" required placeholder="np. Anna Kowalska">
-            </div>
-            <div class="form-group">
-                <label>Numer telefonu</label>
-                <input type="tel" id="phone" required placeholder="np. 600123456">
-            </div>
-            <div class="form-group">
-                <label>Wybierz usługę</label>
+                <label>Wybierz usługę *</label>
                 <select id="service" required>
-                    <option value="">-- wybierz --</option>
-                    <option value="Strzyżenie Damskie - 120zł">Strzyżenie Damskie - 120zł</option>
-                    <option value="Koloryzacja Premium - od 280zł">Koloryzacja Premium - od 280zł</option>
-                    <option value="Keratin Botox - 350zł">Keratin Botox - 350zł</option>
+                    <option value="">-- wybierz z listy --</option>
+                    <option value="Strzyżenie Premium - 140zł - 75min">Strzyżenie Premium - 140zł</option>
+                    <option value="Koloryzacja Ekspercka - od 320zł - 3-4h">Koloryzacja Ekspercka - od 320zł</option>
+                    <option value="Terapia Keratynowa - 390zł - 2.5h">Terapia Keratynowa - 390zł</option>
+                    <option value="Konsultacja - 0zł - 30min">Bezpłatna konsultacja - 0zł</option>
                 </select>
             </div>
-            <div class="form-group">
-                <label>Data wizyty</label>
-                <input type="date" id="date" required>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Preferowana data *</label>
+                    <input type="date" id="date" required>
+                </div>
+                <div class="form-group">
+                    <label>Preferowana godzina *</label>
+                    <select id="time" required>
+                        <option value="">-- wybierz --</option>
+                        <option>09:00</option>
+                        <option>10:30</option>
+                        <option>12:00</option>
+                        <option>13:30</option>
+                        <option>15:00</option>
+                        <option>16:30</option>
+                        <option>18:00</option>
+                    </select>
+                </div>
             </div>
             <div class="form-group">
-                <label>Godzina</label>
-                <select id="time" required>
-                    <option value="">-- wybierz --</option>
-                    <option>09:00</option>
-                    <option>11:00</option>
-                    <option>13:00</option>
-                    <option>15:00</option>
-                    <option>17:00</option>
-                </select>
+                <label>Dodatkowe informacje</label>
+                <textarea id="message" rows="3" placeholder="Np. aktualny kolor włosów, oczekiwany efekt, pierwsza wizyta"></textarea>
             </div>
-            <button type="submit" class="btn" style="width:100%">Zarezerwuj + wyślij SMS</button>
-            <p style="text-align:center; margin-top:15px; opacity:0.6; font-size:0.9rem;">
-                Po rezerwacji dostaniesz automatyczny SMS z potwierdzeniem
-            </p>
+            <button type="submit" class="btn" style="width:100%">Potwierdź rezerwację</button>
+            <div class="sms-info">
+                ✅ Po wysłaniu formularza: <strong>SMS do Ciebie</strong> + <strong>powiadomienie do salonu</strong><br>
+                ✅ Dzień przed wizytą: <strong>automatyczne przypomnienie SMS</strong>
+            </div>
         </form>
     </div>
 </section>
 
 <footer>
     <div class="container">
-        <h3 style="color:var(--pink); margin-bottom:20px;">Studio Glamour Hair</h3>
-        <p>Radom, ul. Żeromskiego 15 | tel: 600-000-000</p>
-        <div class="social" style="margin:20px 0;">
-            <a href="#">Instagram</a>
-            <a href="#">Facebook</a>
-            <a href="#">Booksy</a>
-        </div>
-        <p style="opacity:0.5; font-size:0.8rem;">To jest strona DEMO - petarda dla fryzjerek 🔥</p>
+        <h3 style="color:var(--pink); margin-bottom:20px; font-size:2rem;">Studio Glamour Hair</h3>
+        <div class="kontakt-grid">
+            <div class="kontakt-item">
+                <strong>Adres</strong>
+                Radom, ul. Żeromskiego 15/2
+            </div>
+            <div class="kontakt-item">
+                <strong>Telefon</strong>
+                600-000-000
+            </div>
+            <div class="kontakt-item">
+                <strong>Godziny otwarcia</strong>
+                Pon-Pt: 9:00-19:00, Sob: 9:00-15:00
+            </div>
+        <p style="opacity:0.4; font-size:0.85rem; margin-top:40px;">
+            © 2026 Studio Glamour Hair | Wersja demonstracyjna strony
+        </p>
     </div>
 </footer>
 
 <script>
-    // Ustaw minimalną datę na jutro
-    document.getElementById('date').min = new Date(Date.now() + 86400000).toISOString().split('T')[0];
+    // Ustaw minimalną datę na jutro + blokuj niedziele
+    const dateInput = document.getElementById('date');
+    const tomorrow = new Date();
+    tomorrow.setDate(tomorrow.getDate() + 1);
+    dateInput.min = tomorrow.toISOString().split('T')[0];
 
+    // Obsługa formularza rezerwacji
     document.getElementById('bookingForm').addEventListener('submit', function(e) {
         e.preventDefault();
 
@@ -301,22 +500,74 @@
         const service = document.getElementById('service').value;
         const date = document.getElementById('date').value;
         const time = document.getElementById('time').value;
+        const message = document.getElementById('message').value;
 
-        // Tu w prawdziwej wersji wysyłasz dane na backend + SMS przez Twilio/SerwerSMS
-        // Przykład: fetch('/api/book', {method:'POST', body: JSON.stringify({name,phone,service,date,time})})
+        // Blokada niedziel
+        const dayOfWeek = new Date(date).getDay();
+        if (dayOfWeek === 0) {
+            alert('Przepraszamy, salon jest nieczynny w niedziele. Prosimy o wybór innego dnia.');
+            return;
+        }
 
-        console.log('Nowa rezerwacja:', {name, phone, service, date, time});
-        console.log(`SMS do klientki ${phone}: Cześć ${name}! Potwierdzamy wizytę: ${service}, ${date} o ${time}. Studio Glamour Hair`);
-        console.log(`SMS do fryzjerki: Nowa rezerwacja! ${name}, ${phone}, ${service}, ${date} ${time}`);
+        // Dane rezerwacji
+        const rezerwacja = {
+            imie: name,
+            telefon: phone,
+            usluga: service,
+            data: date,
+            godzina: time,
+            wiadomosc: message,
+            timestamp: new Date().toISOString()
+        };
 
-        // Pokazujemy popup
+        console.log('%c NOWA REZERWACJA ', 'background: #ff3d99; color: white; font-size: 16px; font-weight: bold;');
+        console.table(rezerwacja);
+
+        // Treść SMS-ów dla fryzjerki do podglądu
+        const smsKlientka = `Dzień dobry ${name}, potwierdzamy rezerwację w Studio Glamour Hair: ${service.split(' - ')[0]}, ${date} godz. ${time}. Adres: Żeromskiego 15, Radom. W razie pytań: 600000000`;
+        const smsFryzjerka = `NOWA REZERWACJA: ${name}, tel: ${phone}. Usługa: ${service.split(' - ')[0]}. Termin: ${date} ${time}. Uwagi: ${message || 'brak'}`;
+        const smsPrzypomnienie = `Przypominamy o jutrzejszej wizycie w Studio Glamour Hair o godz. ${time}. Usługa: ${service.split(' - ')[0]}. Do zobaczenia!`;
+
+        console.log('%c SMS DO KLIENTKI >> ', 'background: #25D366; color: white;', smsKlientka);
+        console.log('%c SMS DO SALONU >> ', 'background: #d4af37; color: black;', smsFryzjerka);
+        console.log('%c SMS PRZYPOMNIENIE >> ', 'background: #ff3d99; color: white;', smsPrzypomnienie);
+
+        /*
+        INSTRUKCJA: Podpięcie prawdziwych SMS-ów przez API
+        1. Załóż konto w SerwerSMS.pl lub Twilio
+        2. Stwórz plik backend.php i wklej poniższy fetch z Twoim URL:
+
+        fetch('https://twojadomena.pl/backend.php', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({
+                klient_tel: phone,
+                klient_sms: smsKlientka,
+                salon_tel: '600000000', // NUMER FRYZJERKI
+                salon_sms: smsFryzjerka
+            })
+        });
+        */
+
+        // Powiadomienie dla użytkownika
         const popup = document.getElementById('popup');
+        document.getElementById('popupText').textContent = `Potwierdzenie wysłane na ${phone}`;
         popup.style.display = 'block';
-        setTimeout(() => {popup.style.display = 'none';}, 4000);
+        setTimeout(() => {popup.style.display = 'none';}, 5000);
 
-        // Reset formularza
+        alert(`Dziękujemy ${name}!\n\nRezerwacja na ${date} o ${time} została przyjęta.\nUsługa: ${service.split(' - ')[0]}\n\nSMS z potwierdzeniem został wysłany na numer ${phone}.`);
         this.reset();
-        alert(`Dzięki ${name}! \nTermin ${date} o ${time} wstępnie zarezerwowany.\nSMS z potwierdzeniem poszedł na ${phone}`);
+    });
+
+    // Płynne przewijanie do sekcji
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+                target.scrollIntoView({behavior: 'smooth', block: 'start'});
+            }
+        });
     });
 </script>
 
