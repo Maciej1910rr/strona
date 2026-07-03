@@ -1,587 +1,626 @@
 <!DOCTYPE html>
-<html lang="pl" class="scroll-smooth">
+<html lang="pl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>BackhaulPL - Zamień pusty powrót na kasę</title>
-    
-    <!-- TailwindCSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    
-    <!-- Font Outfit z Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    
-    <!-- Ikony Lucide -->
-    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
-    
-    <style>
-        /* Ustawienie fontu Outfit jako domyślny */
-        body {
-            font-family: 'Outfit', sans-serif;
-        }
-        
-        /* Animowany gradient w tle */
-        .animated-gradient {
-            background: linear-gradient(-45deg, #0066FF, #0052CC, #FF6B00, #FF8533);
-            background-size: 400% 400%;
-            animation: gradient 15s ease infinite;
-        }
-        
-        @keyframes gradient {
-            0% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-            100% { background-position: 0% 50%; }
-        }
-        
-        /* Fade-in przy scrollu */
-        .fade-in {
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Studio Styl Radom | Nowoczesny Salon Fryzjerski Damsko-Męski</title>
+<meta name="description" content="Studio Styl Radom - nowoczesny salon fryzjerski damsko-męski. Profesjonalne strzyżenie, koloryzacja, stylizacja. Umów wizytę online!">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+    :root {
+        --gold: #D4AF37;
+        --gold-light: #F4E4A6;
+        --black: #0A0A0A;
+        --dark: #151515;
+    }
+
+    * {
+        scroll-behavior: smooth;
+    }
+
+    body {
+        font-family: 'Poppins', sans-serif;
+        background: var(--black);
+        color: white;
+        overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4 {
+        font-family: 'Playfair Display', serif;
+    }
+
+   .gradient-gold {
+        background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+
+   .btn-gold {
+        background: linear-gradient(135deg, var(--gold) 0%, #B8941F 100%);
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+    }
+
+   .btn-gold:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 30px rgba(212, 175, 55, 0.4);
+    }
+
+   .btn-gold::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+        transition: left 0.5s;
+    }
+
+   .btn-gold:hover::before {
+        left: 100%;
+    }
+
+   .glass-card {
+        background: rgba(21, 21, 21, 0.6);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(212, 175, 55, 0.2);
+    }
+
+   .nav-scrolled {
+        background: rgba(10, 10, 10, 0.95);
+        backdrop-filter: blur(20px);
+        box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+    }
+
+    @keyframes fadeInUp {
+        from {
             opacity: 0;
             transform: translateY(30px);
-            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
         }
-        
-        .fade-in.visible {
+        to {
             opacity: 1;
             transform: translateY(0);
         }
-    </style>
+    }
+
+   .animate-on-scroll {
+        opacity: 0;
+        transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+   .animate-on-scroll.visible {
+        animation: fadeInUp 0.8s ease forwards;
+    }
+
+   .gallery-item {
+        position: relative;
+        overflow: hidden;
+        cursor: pointer;
+    }
+
+   .gallery-item::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(to top, rgba(10,10,10,0.9) 0%, transparent 60%);
+        opacity: 0;
+        transition: opacity 0.3s ease;
+    }
+
+   .gallery-item:hover::after {
+        opacity: 1;
+    }
+
+   .gallery-item img {
+        transition: transform 0.5s ease;
+    }
+
+   .gallery-item:hover img {
+        transform: scale(1.1);
+    }
+
+   .service-card:hover {
+        border-color: var(--gold);
+        transform: translateY(-5px);
+    }
+
+   .gold-border {
+        position: relative;
+    }
+
+   .gold-border::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        padding: 2px;
+        background: linear-gradient(135deg, var(--gold), transparent, var(--gold));
+        -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+        -webkit-mask-composite: xor;
+        mask-composite: exclude;
+        opacity: 0;
+        transition: opacity 0.3s;
+    }
+
+   .gold-border:hover::before {
+        opacity: 1;
+    }
+
+    input:focus, textarea:focus, select:focus {
+        outline: none;
+        border-color: var(--gold)!important;
+        box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.1);
+    }
+
+   .mobile-menu {
+        transform: translateX(100%);
+        transition: transform 0.3s ease;
+    }
+
+   .mobile-menu.open {
+        transform: translateX(0);
+    }
+</style>
 </head>
-<body class="bg-[#0A0A0F] text-gray-100 antialiased">
-
-    <!-- NAVBAR STICKY -->
-    <nav class="sticky top-0 z-50 bg-[#0A0A0F]/80 backdrop-blur-xl border-b border-white/10">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between items-center h-16">
-                <!-- Logo -->
-                <div class="flex items-center gap-2">
-                    <i data-lucide="truck" class="w-7 h-7 text-[#0066FF]"></i>
-                    <span class="text-xl font-bold bg-gradient-to-r from-[#0066FF] to-[#FF6B00] bg-clip-text text-transparent">
-                        BackhaulPL
-                    </span>
-                </div>
-                
-                <!-- Linki desktop -->
-                <div class="hidden md:flex items-center gap-8">
-                    <a href="#jak-to-dziala" class="text-gray-300 hover:text-white transition">Jak to działa</a>
-                    <a href="#dla-kogo" class="text-gray-300 hover:text-white transition">Dla kogo</a>
-                    <a href="#faq" class="text-gray-300 hover:text-white transition">FAQ</a>
-                    <a href="#kontakt" class="text-gray-300 hover:text-white transition">Kontakt</a>
-                </div>
-                
-                <!-- Przycisk WhatsApp -->
-                <a href="https://wa.me/48576348632" target="_blank" 
-                   class="hidden sm:flex items-center gap-2 bg-gradient-to-r from-[#0066FF] to-[#FF6B00] px-5 py-2.5 rounded-2xl font-semibold hover:shadow-xl hover:shadow-[#0066FF]/30 hover:scale-105 transition-all duration-300">
-                    <i data-lucide="message-circle" class="w-4 h-4"></i>
-                    WhatsApp
-                </a>
-                
-                <!-- Hamburger mobile -->
-                <button id="mobile-menu-btn" class="md:hidden">
-                    <i data-lucide="menu" class="w-6 h-6"></i>
-                </button>
-            </div>
-        </div>
-        
-        <!-- Menu mobile -->
-        <div id="mobile-menu" class="hidden md:hidden bg-[#0A0A0F] border-t border-white/10">
-            <div class="px-4 py-4 space-y-3">
-                <a href="#jak-to-dziala" class="block text-gray-300 hover:text-white">Jak to działa</a>
-                <a href="#dla-kogo" class="block text-gray-300 hover:text-white">Dla kogo</a>
-                <a href="#faq" class="block text-gray-300 hover:text-white">FAQ</a>
-                <a href="#kontakt" class="block text-gray-300 hover:text-white">Kontakt</a>
-            </div>
-        </div>
-    </nav>
-
-    <!-- HERO SECTION -->
-    <section class="relative overflow-hidden pt-20 pb-32 px-4">
-        <!-- Gradient background -->
-        <div class="absolute inset-0 animated-gradient opacity-20"></div>
-        <div class="absolute inset-0 bg-gradient-to-b from-transparent via-[#0A0A0F]/50 to-[#0A0A0F]"></div>
-        
-        <div class="relative max-w-7xl mx-auto text-center">
-            <h1 class="text-5xl md:text-7xl font-extrabold mb-6 leading-tight">
-                Pusty powrót? <br>
-                <span class="bg-gradient-to-r from-[#0066FF] to-[#FF6B00] bg-clip-text text-transparent">
-                    Zamień go na kasę 💰
+<body>
+<!-- Navigation -->
+<nav id="navbar" class="fixed w-full z-50 transition-all duration-300 py-4">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <i data-lucide="scissors" class="w-8 h-8 text-[#D4AF37]"></i>
+                <span class="text-2xl font-bold">
+                    <span class="gradient-gold">Studio Styl</span>
+                    <span class="text-white text-sm block leading-none -mt-1">Radom</span>
                 </span>
+            </div>
+
+            <div class="hidden lg:flex items-center space-x-8">
+                <a href="#home" class="hover:text-[#D4AF37] transition-colors">Start</a>
+                <a href="#about" class="hover:text-[#D4AF37] transition-colors">O nas</a>
+                <a href="#services" class="hover:text-[#D4AF37] transition-colors">Usługi</a>
+                <a href="#gallery" class="hover:text-[#D4AF37] transition-colors">Galeria</a>
+                <a href="#reviews" class="hover:text-[#D4AF37] transition-colors">Opinie</a>
+                <a href="#contact" class="hover:text-[#D4AF37] transition-colors">Kontakt</a>
+                <a href="#booking" class="btn-gold text-black font-semibold px-6 py-2.5 rounded-full">
+                    Umów wizytę
+                </a>
+            </div>
+
+            <button id="mobile-menu-btn" class="lg:hidden text-white">
+                <i data-lucide="menu" class="w-7 h-7"></i>
+            </button>
+        </div>
+    </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div id="mobile-menu" class="mobile-menu fixed top-0 right-0 h-full w-80 bg-[#0A0A0A] z-[60] p-8 lg:hidden">
+    <div class="flex justify-between items-center mb-12">
+        <span class="text-xl font-bold gradient-gold">Menu</span>
+        <button id="close-menu-btn">
+            <i data-lucide="x" class="w-7 h-7 text-white"></i>
+        </button>
+    </div>
+    <div class="flex flex-col space-y-6">
+        <a href="#home" class="text-lg hover:text-[#D4AF37] transition-colors mobile-link">Start</a>
+        <a href="#about" class="text-lg hover:text-[#D4AF37] transition-colors mobile-link">O nas</a>
+        <a href="#services" class="text-lg hover:text-[#D4AF37] transition-colors mobile-link">Usługi</a>
+        <a href="#gallery" class="text-lg hover:text-[#D4AF37] transition-colors mobile-link">Galeria</a>
+        <a href="#reviews" class="text-lg hover:text-[#D4AF37] transition-colors mobile-link">Opinie</a>
+        <a href="#contact" class="text-lg hover:text-[#D4AF37] transition-colors mobile-link">Kontakt</a>
+        <a href="#booking" class="btn-gold text-black font-semibold px-6 py-3 rounded-full text-center mobile-link">
+            Umów wizytę
+        </a>
+    </div>
+</div>
+
+<!-- Hero Section -->
+<section id="home" class="relative min-h-screen flex items-center justify-center overflow-hidden">
+    <div class="absolute inset-0 z-0">
+        <img src="https://images.unsplash.com/photo-1562322140-8baeececf3df?w=1920&q=80"
+             alt="Salon fryzjerski"
+             class="w-full h-full object-cover opacity-40">
+        <div class="absolute inset-0 bg-gradient-to-b from-[#0A0A0A]/80 via-[#0A0A0A]/60 to-[#0A0A0A]"></div>
+    </div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-32 text-center">
+        <div class="animate-on-scroll">
+            <span class="inline-block px-4 py-2 rounded-full glass-card text-[#D4AF37] text-sm font-medium mb-6">
+                #1 Salon w Radomiu
+            </span>
+            <h1 class="text-5xl sm:text-6xl lg:text-8xl font-black mb-6 leading-tight">
+                Twój styl.<br>
+                <span class="gradient-gold">Nasza pasja.</span>
             </h1>
-            
-            <p class="text-xl md:text-2xl text-gray-300 mb-10 max-w-3xl mx-auto">
-                Łączę kierowców z ładunkami w całej Polsce. Zero abonamentów. 
-                <span class="font-bold text-white">10% prowizji dopiero po robocie.</span>
+            <p class="text-lg sm:text-xl text-gray-300 max-w-2xl mx-auto mb-10 leading-relaxed">
+                Profesjonalny salon fryzjerski damsko-męski w sercu Radomia.
+                Gwarantujemy najwyższą jakość, najnowsze trendy i atmosferę, do której chce się wracać.
             </p>
-            
-            <!-- Statystyki -->
-            <div class="flex flex-wrap justify-center gap-8 mb-12">
+            <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                <a href="#booking" class="btn-gold text-black font-bold px-8 py-4 rounded-full text-lg w-full sm:w-auto">
+                    Umów wizytę online
+                </a>
+                <a href="#services" class="glass-card px-8 py-4 rounded-full text-lg font-medium hover:border-[#D4AF37] transition-all w-full sm:w-auto">
+                    Zobacz cennik
+                </a>
+            </div>
+            <div class="flex justify-center gap-8 mt-16 flex-wrap">
                 <div class="text-center">
-                    <div class="text-4xl font-bold text-[#0066FF]">250+</div>
-                    <div class="text-gray-400">kierowców</div>
+                    <div class="text-4xl font-bold gradient-gold">15+</div>
+                    <div class="text-gray-400 text-sm mt-1">Lat doświadczenia</div>
                 </div>
                 <div class="text-center">
-                    <div class="text-4xl font-bold text-[#FF6B00]">15min</div>
-                    <div class="text-gray-400">średni czas</div>
+                    <div class="text-4xl font-bold gradient-gold">5000+</div>
+                    <div class="text-gray-400 text-sm mt-1">Zadowolonych klientów</div>
                 </div>
                 <div class="text-center">
-                    <div class="text-4xl font-bold text-[#0066FF]">98%</div>
-                    <div class="text-gray-400">zadowolonych</div>
-                </div>
-            </div>
-            
-            <!-- CTA -->
-            <a href="#formularz" 
-               class="inline-flex items-center gap-3 bg-gradient-to-r from-[#0066FF] to-[#FF6B00] px-8 py-4 rounded-2xl text-lg font-bold hover:shadow-2xl hover:shadow-[#0066FF]/40 hover:scale-105 transition-all duration-300">
-                <i data-lucide="rocket" class="w-5 h-5"></i>
-                Zgłoś powrót za darmo
-            </a>
-        </div>
-    </section>
-
-    <!-- SEKCJA PROBLEM -->
-    <section class="py-20 px-4 fade-in">
-        <div class="max-w-7xl mx-auto">
-            <h2 class="text-4xl md:text-5xl font-bold text-center mb-16">
-                Brzmi znajomo? 😤
-            </h2>
-            
-            <div class="grid md:grid-cols-3 gap-8">
-                <!-- Karta 1 -->
-                <div class="bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-8 hover:bg-white/10 hover:border-[#0066FF]/50 transition-all duration-300 shadow-xl">
-                    <div class="w-14 h-14 bg-gradient-to-br from-[#0066FF] to-[#0052CC] rounded-2xl flex items-center justify-center mb-6">
-                        <i data-lucide="fuel" class="w-7 h-7"></i>
-                    </div>
-                    <h3 class="text-2xl font-bold mb-3">Wracasz na pusto</h3>
-                    <p class="text-gray-400">Setki kilometrów. Paliwo, czas, amortyzacja. Zero przychodu. Każdy pusty powrót to strata.</p>
-                </div>
-                
-                <!-- Karta 2 -->
-                <div class="bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-8 hover:bg-white/10 hover:border-[#FF6B00]/50 transition-all duration-300 shadow-xl">
-                    <div class="w-14 h-14 bg-gradient-to-br from-[#FF6B00] to-[#FF8533] rounded-2xl flex items-center justify-center mb-6">
-                        <i data-lucide="percent" class="w-7 h-7"></i>
-                    </div>
-                    <h3 class="text-2xl font-bold mb-3">Giełdy zabierają 15%</h3>
-                    <p class="text-gray-400">Tradycyjne giełdy i spedycje kasują 10-20% z każdego zlecenia. Zostaje Ci niewiele.</p>
-                </div>
-                
-                <!-- Karta 3 -->
-                <div class="bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-8 hover:bg-white/10 hover:border-[#0066FF]/50 transition-all duration-300 shadow-xl">
-                    <div class="w-14 h-14 bg-gradient-to-br from-[#0066FF] to-[#FF6B00] rounded-2xl flex items-center justify-center mb-6">
-                        <i data-lucide="clock" class="w-7 h-7"></i>
-                    </div>
-                    <h3 class="text-2xl font-bold mb-3">Czas to pieniądz</h3>
-                    <p class="text-gray-400">Szukanie ładunku na własną rękę trwa godzinami. Telefon, mail, negocjacje. A Ty chcesz jechać.</p>
+                    <div class="text-4xl font-bold gradient-gold">4.9★</div>
+                    <div class="text-gray-400 text-sm mt-1">Średnia ocena</div>
                 </div>
             </div>
         </div>
-    </section>
+    </div>
 
-    <!-- SEKCJA ROZWIĄZANIE "JAK TO DZIAŁA" -->
-    <section id="jak-to-dziala" class="py-20 px-4 bg-white/[0.02] fade-in">
-        <div class="max-w-7xl mx-auto">
-            <h2 class="text-4xl md:text-5xl font-bold text-center mb-4">
-                Jak to działa? ⚡
-            </h2>
-            <p class="text-xl text-gray-400 text-center mb-16">3 proste kroki do dodatkowej kasy</p>
-            
-            <div class="grid md:grid-cols-3 gap-12 relative">
-                <!-- Linia łącząca na desktop -->
-                <div class="hidden md:block absolute top-16 left-0 right-0 h-0.5 bg-gradient-to-r from-[#0066FF] via-[#FF6B00] to-[#0066FF] opacity-30"></div>
-                
-                <!-- Krok 1 -->
-                <div class="relative text-center">
-                    <div class="w-16 h-16 bg-gradient-to-br from-[#0066FF] to-[#0052CC] rounded-2xl flex items-center justify-center text-3xl font-bold mx-auto mb-6 shadow-xl shadow-[#0066FF]/30">
-                        1
-                    </div>
-                    <h3 class="text-2xl font-bold mb-3">Zgłaszasz trasę</h3>
-                    <p class="text-gray-400">Wypełniasz prosty formularz: skąd wracasz, dokąd jedziesz, kiedy. 30 sekund roboty.</p>
-                </div>
-                
-                <!-- Krok 2 -->
-                <div class="relative text-center">
-                    <div class="w-16 h-16 bg-gradient-to-br from-[#FF6B00] to-[#FF8533] rounded-2xl flex items-center justify-center text-3xl font-bold mx-auto mb-6 shadow-xl shadow-[#FF6B00]/30">
-                        2
-                    </div>
-                    <h3 class="text-2xl font-bold mb-3">Dostajesz ofertę w 5 min</h3>
-                    <p class="text-gray-400">Dzwonię z konkretną propozycją. Stawka, towar, załadunek. Bez ściemy, bez pośredników.</p>
-                </div>
-                
-                <!-- Krok 3 -->
-                <div class="relative text-center">
-                    <div class="w-16 h-16 bg-gradient-to-br from-[#0066FF] to-[#FF6B00] rounded-2xl flex items-center justify-center text-3xl font-bold mx-auto mb-6 shadow-xl shadow-[#0066FF]/30">
-                        3
-                    </div>
-                    <h3 class="text-2xl font-bold mb-3">Zarabiasz</h3>
-                    <p class="text-gray-400">Bierzesz ładunek, jedziesz, fakturujesz. Ja biorę 10% dopiero po wykonanej robocie. Win-win.</p>
-                </div>
-            </div>
-        </div>
-    </section>
+    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce">
+        <i data-lucide="chevron-down" class="w-8 h-8 text-[#D4AF37]"></i>
+    </div>
+</section>
 
-    <!-- SEKCJA DLA KOGO -->
-    <section id="dla-kogo" class="py-20 px-4 fade-in">
-        <div class="max-w-7xl mx-auto">
-            <h2 class="text-4xl md:text-5xl font-bold text-center mb-16">
-                Dla kogo to jest? 🎯
-            </h2>
-            
-            <div class="grid md:grid-cols-2 gap-8">
-                <!-- Dla Kierowców -->
-                <div class="bg-gradient-to-br from-[#0066FF]/10 to-transparent border border-[#0066FF]/30 rounded-2xl p-10 shadow-xl">
-                    <div class="flex items-center gap-3 mb-6">
-                        <i data-lucide="truck" class="w-8 h-8 text-[#0066FF]"></i>
-                        <h3 class="text-3xl font-bold">Dla Kierowców</h3>
-                    </div>
-                    <ul class="space-y-4">
-                        <li class="flex items-start gap-3">
-                            <i data-lucide="check-circle" class="w-6 h-6 text-[#0066FF] flex-shrink-0 mt-0.5"></i>
-                            <span>Dodatkowy zarobek z każdego powrotu</span>
-                        </li>
-                        <li class="flex items-start gap-3">
-                            <i data-lucide="check-circle" class="w-6 h-6 text-[#0066FF] flex-shrink-0 mt-0.5"></i>
-                            <span>Zero abonamentów, zero opłat wstępnych</span>
-                        </li>
-                        <li class="flex items-start gap-3">
-                            <i data-lucide="check-circle" class="w-6 h-6 text-[#0066FF] flex-shrink-0 mt-0.5"></i>
-                            <span>10% prowizji dopiero po robocie - uczciwie</span>
-                        </li>
-                        <li class="flex items-start gap-3">
-                            <i data-lucide="check-circle" class="w-6 h-6 text-[#0066FF] flex-shrink-0 mt-0.5"></i>
-                            <span>Oferty w 5 minut, nie w 5 godzin</span>
-                        </li>
-                        <li class="flex items-start gap-3">
-                            <i data-lucide="check-circle" class="w-6 h-6 text-[#0066FF] flex-shrink-0 mt-0.5"></i>
-                            <span>Działam w całej Polsce</span>
-                        </li>
-                    </ul>
-                </div>
-                
-                <!-- Dla Firm -->
-                <div class="bg-gradient-to-br from-[#FF6B00]/10 to-transparent border border-[#FF6B00]/30 rounded-2xl p-10 shadow-xl">
-                    <div class="flex items-center gap-3 mb-6">
-                        <i data-lucide="building-2" class="w-8 h-8 text-[#FF6B00]"></i>
-                        <h3 class="text-3xl font-bold">Dla Firm</h3>
-                    </div>
-                    <ul class="space-y-4">
-                        <li class="flex items-start gap-3">
-                            <i data-lucide="check-circle" class="w-6 h-6 text-[#FF6B00] flex-shrink-0 mt-0.5"></i>
-                            <span>Tańszy transport niż przez spedycję</span>
-                        </li>
-                        <li class="flex items-start gap-3">
-                            <i data-lucide="check-circle" class="w-6 h-6 text-[#FF6B00] flex-shrink-0 mt-0.5"></i>
-                            <span>Sprawdzeni kierowcy z referencjami</span>
-                        </li>
-                        <li class="flex items-start gap-3">
-                            <i data-lucide="check-circle" class="w-6 h-6 text-[#FF6B00] flex-shrink-0 mt-0.5"></i>
-                            <span>Szybka realizacja - często tego samego dnia</span>
-                        </li>
-                        <li class="flex items-start gap-3">
-                            <i data-lucide="check-circle" class="w-6 h-6 text-[#FF6B00] flex-shrink-0 mt-0.5"></i>
-                            <span>Bez umów, bez zobowiązań</span>
-                        </li>
-                        <li class="flex items-start gap-3">
-                            <i data-lucide="check-circle" class="w-6 h-6 text-[#FF6B00] flex-shrink-0 mt-0.5"></i>
-                            <span>Pełna transparentność kosztów</span>
-                        </li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- FORMULARZ ZGŁOSZENIA -->
-    <section id="formularz" class="py-20 px-4 bg-white/[0.02] fade-in">
-        <div class="max-w-3xl mx-auto">
-            <div class="text-center mb-12">
-                <h2 class="text-4xl md:text-5xl font-bold mb-4">
-                    Zgłoś swój powrót 🚀
+<!-- About Section -->
+<section id="about" class="py-20 lg:py-32 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+            <div class="animate-on-scroll">
+                <span class="text-[#D4AF37] font-semibold text-sm uppercase tracking-wider">Poznaj nas</span>
+                <h2 class="text-4xl lg:text-6xl font-bold mt-4 mb-6">
+                    Dlaczego <span class="gradient-gold">Studio Styl?</span>
                 </h2>
-                <p class="text-xl text-gray-400">Oddzwonię w 5 minut z ofertą</p>
-            </div>
-            
-            <form action="https://formspree.io/f/xjgdqevn" method="POST" 
-                  class="bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-8 md:p-10 shadow-xl space-y-6">
-                
-                <!-- Hidden inputs -->
-                <input type="hidden" name="_subject" value="🚛 NOWY KIEROWCA - SZUKA POWROTU!">
-                <input type="hidden" name="_next" value="https://maciej1910r.github.io/strona/logistyka.html">
-                
-                <div class="grid md:grid-cols-2 gap-6">
-                    <!-- Skąd powrót -->
-                    <div>
-                        <label class="block text-sm font-semibold mb-2">Skąd wracasz? *</label>
-                        <input type="text" name="skad" required 
-                               placeholder="np. Warszawa"
-                               class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 focus:outline-none focus:border-[#0066FF] focus:ring-2 focus:ring-[#0066FF]/20 transition">
-                    </div>
-                    
-                    <!-- Dokąd powrót -->
-                    <div>
-                        <label class="block text-sm font-semibold mb-2">Dokąd wracasz? *</label>
-                        <input type="text" name="dokad" required 
-                               placeholder="np. Gdańsk"
-                               class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 focus:outline-none focus:border-[#0066FF] focus:ring-2 focus:ring-[#0066FF]/20 transition">
-                    </div>
-                </div>
-                
-                <div class="grid md:grid-cols-2 gap-6">
-                    <!-- Kiedy -->
-                    <div>
-                        <label class="block text-sm font-semibold mb-2">Kiedy? *</label>
-                        <input type="date" name="kiedy" required 
-                               class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 focus:outline-none focus:border-[#0066FF] focus:ring-2 focus:ring-[#0066FF]/20 transition">
-                    </div>
-                    
-                    <!-- Typ naczepy -->
-                    <div>
-                        <label class="block text-sm font-semibold mb-2">Typ naczepy</label>
-                        <select name="naczepa" 
-                                class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 focus:outline-none focus:border-[#0066FF] focus:ring-2 focus:ring-[#0066FF]/20 transition">
-                            <option value="" class="bg-[#0A0A0F]">Wybierz...</option>
-                            <option value="plandeka" class="bg-[#0A0A0F]">Plandeka</option>
-                            <option value="chlodnia" class="bg-[#0A0A0F]">Chłodnia</option>
-                            <option value="wywrotka" class="bg-[#0A0A0F]">Wywrotka</option>
-                            <option value="firanka" class="bg-[#0A0A0F]">Firanka</option>
-                        </select>
-                    </div>
-                </div>
-                
-                <div class="grid md:grid-cols-2 gap-6">
-                    <!-- Telefon -->
-                    <div>
-                        <label class="block text-sm font-semibold mb-2">Telefon *</label>
-                        <input type="tel" name="telefon" required 
-                               placeholder="+48 123 456 789"
-                               class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 focus:outline-none focus:border-[#0066FF] focus:ring-2 focus:ring-[#0066FF]/20 transition">
-                    </div>
-                    
-                    <!-- Email -->
-                    <div>
-                        <label class="block text-sm font-semibold mb-2">Email</label>
-                        <input type="email" name="email" 
-                               placeholder="twoj@email.pl"
-                               class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 focus:outline-none focus:border-[#0066FF] focus:ring-2 focus:ring-[#0066FF]/20 transition">
-                    </div>
-                </div>
-                
-                <!-- Submit -->
-                <button type="submit" 
-                        class="w-full bg-gradient-to-r from-[#0066FF] to-[#FF6B00] py-4 rounded-2xl text-lg font-bold hover:shadow-2xl hover:shadow-[#0066FF]/40 hover:scale-[1.02] transition-all duration-300 flex items-center justify-center gap-3">
-                    <i data-lucide="send" class="w-5 h-5"></i>
-                    Wyślij i czekaj na telefon
-                </button>
-                
-                <p class="text-sm text-gray-500 text-center">
-                    Wysyłając formularz akceptujesz kontakt telefoniczny w celu przedstawienia oferty
+                <p class="text-gray-300 text-lg leading-relaxed mb-6">
+                    Studio Styl to więcej niż zwykły salon fryzjerski. To miejsce, gdzie łączymy kunszt fryzjerski
+                    z najnowszymi trendami światowymi. Nasz zespół to certyfikowani styliści z pasją do tworzenia
+                    niepowtarzalnych fryzur.
                 </p>
-            </form>
-        </div>
-    </section>
+                <p class="text-gray-300 text-lg leading-relaxed mb-8">
+                    Pracujemy wyłącznie na premium kosmetykach L'Oréal, Kerastase i Davines.
+                    Każda wizyta to indywidualne podejście i gwarancja satysfakcji.
+                </p>
+                <div class="grid sm:grid-cols-2 gap-6">
+                    <div class="flex gap-4">
+                        <div class="flex-shrink-0 w-12 h-12 rounded-full bg-[#D4AF37]/10 flex items-center justify-center">
+                            <i data-lucide="sparkles" class="w-6 h-6 text-[#D4AF37]"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold mb-1">Premium Produkty</h4>
+                            <p class="text-gray-400 text-sm">Tylko najlepsze marki</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-4">
+                        <div class="flex-shrink-0 w-12 h-12 rounded-full bg-[#D4AF37]/10 flex items-center justify-center">
+                            <i data-lucide="award" class="w-6 h-6 text-[#D4AF37]"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold mb-1">Certyfikacja</h4>
+                            <p class="text-gray-400 text-sm">Ciągłe szkolenia</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-4">
+                        <div class="flex-shrink-0 w-12 h-12 rounded-full bg-[#D4AF37]/10 flex items-center justify-center">
+                            <i data-lucide="heart" class="w-6 h-6 text-[#D4AF37]"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold mb-1">Pasja</h4>
+                            <p class="text-gray-400 text-sm">Kochamy to co robimy</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-4">
+                        <div class="flex-shrink-0 w-12 h-12 rounded-full bg-[#D4AF37]/10 flex items-center justify-center">
+                            <i data-lucide="clock" class="w-6 h-6 text-[#D4AF37]"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold mb-1">Punktualność</h4>
+                            <p class="text-gray-400 text-sm">Szanujemy Twój czas</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
 
-    <!-- SEKCJA FAQ -->
-    <section id="faq" class="py-20 px-4 fade-in">
-        <div class="max-w-3xl mx-auto">
-            <h2 class="text-4xl md:text-5xl font-bold text-center mb-16">
-                Masz pytania? 🤔
+            <div class="animate-on-scroll relative">
+                <div class="grid grid-cols-2 gap-4">
+                    <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=600&q=80"
+                         alt="Fryzjer przy pracy"
+                         class="rounded-2xl h-64 object-cover w-full">
+                    <img src="https://images.unsplash.com/photo-1634449571010-02389ed0f9b0?w=600&q=80"
+                         alt="Salon wnętrze"
+                         class="rounded-2xl h-64 object-cover w-full mt-8">
+                </div>
+                <div class="absolute -bottom-6 -left-6 glass-card p-6 rounded-2xl max-w-xs">
+                    <div class="flex items-center gap-3 mb-2">
+                        <div class="flex">
+                            <i data-lucide="star" class="w-5 h-5 fill-[#D4AF37] text-[#D4AF37]"></i>
+                            <i data-lucide="star" class="w-5 h-5 fill-[#D4AF37] text-[#D4AF37]"></i>
+                            <i data-lucide="star" class="w-5 h-5 fill-[#D4AF37] text-[#D4AF37]"></i>
+                            <i data-lucide="star" class="w-5 h-5 fill-[#D4AF37] text-[#D4AF37]"></i>
+                            <i data-lucide="star" class="w-5 h-5 fill-[#D4AF37] text-[#D4AF37]"></i>
+                        </div>
+                        <span class="font-bold">4.9/5</span>
+                    </div>
+                    <p class="text-sm text-gray-300">Ponad 500 opinii Google</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Services Section -->
+<section id="services" class="py-20 lg:py-32 bg-[#151515]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16 animate-on-scroll">
+            <span class="text-[#D4AF37] font-semibold text-sm uppercase tracking-wider">Cennik</span>
+            <h2 class="text-4xl lg:text-6xl font-bold mt-4 mb-4">
+                Nasze <span class="gradient-gold">Usługi</span>
             </h2>
-            
-            <div class="space-y-4">
-                <!-- Pytanie 1 -->
-                <div class="bg-white/5 border border-white/10 rounded-2xl overflow-hidden">
-                    <button class="faq-toggle w-full flex justify-between items-center p-6 text-left hover:bg-white/5 transition">
-                        <span class="text-lg font-semibold">Ile to kosztuje?</span>
-                        <i data-lucide="chevron-down" class="w-5 h-5 transition-transform"></i>
-                    </button>
-                    <div class="faq-content hidden px-6 pb-6 text-gray-400">
-                        Zero opłat wstępnych. Zero abonamentów. Płacisz mi 10% prowizji dopiero po wykonanej robocie i otrzymaniu zapłaty od klienta. Nie zarabiasz = nie płacisz. Proste.
+            <p class="text-gray-400 max-w-2xl mx-auto">
+                Transparentne ceny. Najwyższa jakość. Zero kompromisów.
+            </p>
+        </div>
+
+        <div class="grid lg:grid-cols-2 gap-8 lg:gap-12">
+            <!-- Usługi Damskie -->
+            <div class="animate-on-scroll">
+                <div class="flex items-center gap-3 mb-8">
+                    <i data-lucide="venus" class="w-8 h-8 text-[#D4AF37]"></i>
+                    <h3 class="text-3xl font-bold">Usługi Damskie</h3>
+                </div>
+                <div class="space-y-4">
+                    <div class="service-card glass-card p-6 rounded-xl transition-all duration-300 gold-border">
+                        <div class="flex justify-between items-start mb-2">
+                            <h4 class="font-semibold text-lg">Strzyżenie + Modelowanie</h4>
+                            <span class="text-[#D4AF37] font-bold text-xl whitespace-nowrap ml-4">120 zł</span>
+                        </div>
+                        <p class="text-gray-400 text-sm">Konsultacja, mycie, strzyżenie, stylizacja</p>
+                    </div>
+                    <div class="service-card glass-card p-6 rounded-xl transition-all duration-300">
+                        <div class="flex justify-between items-start mb-2">
+                            <h4 class="font-semibold text-lg">Koloryzacja Jednolita</h4>
+                            <span class="text-[#D4AF37] font-bold text-xl whitespace-nowrap ml-4">180-250 zł</span>
+                        </div>
+                        <p class="text-gray-400 text-sm">Farba premium + mycie + modelowanie</p>
+                    </div>
+                    <div class="service-card glass-card p-6 rounded-xl transition-all duration-300">
+                        <div class="flex justify-between items-start mb-2">
+                            <h4 class="font-semibold text-lg">Balayage / Ombre</h4>
+                            <span class="text-[#D4AF37] font-bold text-xl whitespace-nowrap ml-4">350-450 zł</span>
+                        </div>
+                        <p class="text-gray-400 text-sm">Technika rozjaśniania + tonowanie + stylizacja</p>
+                    </div>
+                    <div class="service-card glass-card p-6 rounded-xl transition-all duration-300">
+                        <div class="flex justify-between items-start mb-2">
+                            <h4 class="font-semibold text-lg">Keratyowe Prostowanie</h4>
+                            <span class="text-[#D4AF37] font-bold text-xl whitespace-nowrap ml-4">400 zł</span>
+                        </div>
+                        <p class="text-gray-400 text-sm">Zabieg wygładzający do 3 miesięcy</p>
+                    </div>
+                    <div class="service-card glass-card p-6 rounded-xl transition-all duration-300">
+                        <div class="flex justify-between items-start mb-2">
+                            <h4 class="font-semibold text-lg">Upięcie Okolicznościowe</h4>
+                            <span class="text-[#D4AF37] font-bold text-xl whitespace-nowrap ml-4">150-250 zł</span>
+                        </div>
+                        <p class="text-gray-400 text-sm">Ślub, wesele, studniówka - kreacja na zamówienie</p>
+                    </div>
+                    <div class="service-card glass-card p-6 rounded-xl transition-all duration-300">
+                        <div class="flex justify-between items-start mb-2">
+                            <h4 class="font-semibold text-lg">Botox do Włosów</h4>
+                            <span class="text-[#D4AF37] font-bold text-xl whitespace-nowrap ml-4">200 zł</span>
+                        </div>
+                        <p class="text-gray-400 text-sm">Regeneracja i odbudowa struktury włosa</p>
                     </div>
                 </div>
-                
-                <!-- Pytanie 2 -->
-                <div class="bg-white/5 border border-white/10 rounded-2xl overflow-hidden">
-                    <button class="faq-toggle w-full flex justify-between items-center p-6 text-left hover:bg-white/5 transition">
-                        <span class="text-lg font-semibold">Jak szybko znajdę ładunek?</span>
-                        <i data-lucide="chevron-down" class="w-5 h-5 transition-transform"></i>
-                    </button>
-                    <div class="faq-content hidden px-6 pb-6 text-gray-400">
-                        Średnio w 15 minut od zgłoszenia. Dzwonię w 5 minut z pierwszą ofertą. Jeśli pasuje - jedziesz. Jeśli nie - szukam dalej. Najczęściej tego samego dnia masz już ładunek.
-                    </div>
+            </div>
+
+            <!-- Usługi Męskie -->
+            <div class="animate-on-scroll">
+                <div class="flex items-center gap-3 mb-8">
+                    <i data-lucide="mars" class="w-8 h-8 text-[#D4AF37]"></i>
+                    <h3 class="text-3xl font-bold">Usługi Męskie</h3>
                 </div>
-                
-                <!-- Pytanie 3 -->
-                <div class="bg-white/5 border border-white/10 rounded-2xl overflow-hidden">
-                    <button class="faq-toggle w-full flex justify-between items-center p-6 text-left hover:bg-white/5 transition">
-                        <span class="text-lg font-semibold">Co jak się nie dogadamy?</span>
-                        <i data-lucide="chevron-down" class="w-5 h-5 transition-transform"></i>
-                    </button>
-                    <div class="faq-content hidden px-6 pb-6 text-gray-400">
-                        Nic. Zero zobowiązań. Jeśli stawka Ci nie pasuje, termin nie gra, albo towar nie ten - mówisz nie i tyle. Nie masz żadnych kar, nie płacisz nic. Szukam dalej albo odpuszczamy.
+                <div class="space-y-4">
+                    <div class="service-card glass-card p-6 rounded-xl transition-all duration-300">
+                        <div class="flex justify-between items-start mb-2">
+                            <h4 class="font-semibold text-lg">Strzyżenie Klasyczne</h4>
+                            <span class="text-[#D4AF37] font-bold text-xl whitespace-nowrap ml-4">70 zł</span>
+                        </div>
+                        <p class="text-gray-400 text-sm">Mycie, strzyżenie maszynką i nożyczkami, stylizacja</p>
                     </div>
-                </div>
-                
-                <!-- Pytanie 4 -->
-                <div class="bg-white/5 border border-white/10 rounded-2xl overflow-hidden">
-                    <button class="faq-toggle w-full flex justify-between items-center p-6 text-left hover:bg-white/5 transition">
-                        <span class="text-lg font-semibold">Czy muszę podpisywać umowę?</span>
-                        <i data-lucide="chevron-down" class="w-5 h-5 transition-transform"></i>
-                    </button>
-                    <div class="faq-content hidden px-6 pb-6 text-gray-400">
-                        Nie. Działamy na zaufaniu i słowie. Ty masz swoją działalność, ja swoją. Wystawiasz fakturę klientowi, ja wystawiam Tobie za prowizję po robocie. Bez papierologii, bez zobowiązań długoterminowych.
+                    <div class="service-card glass-card p-6 rounded-xl transition-all duration-300">
+                        <div class="flex justify-between items-start mb-2">
+                            <h4 class="font-semibold text-lg">Strzyżenie + Broda</h4>
+                            <span class="text-[#D4AF37] font-bold text-xl whitespace-nowrap ml-4">100 zł</span>
+                        </div>
+                        <p class="text-gray-400 text-sm">Kompleksowa stylizacja + trymowanie brody</p>
+                    </div>
+                    <div class="service-card glass-card p-6 rounded-xl transition-all duration-300">
+                        <div class="flex justify-between items-start mb-2">
+                            <h4 class="font-semibold text-lg">Golenie Brzytwą</h4>
+                            <span class="text-[#D4AF37] font-bold text-xl whitespace-nowrap ml-4">60 zł</span>
+                        </div>
+                        <p class="text-gray-400 text-sm">Tradycyjne golenie + gorący ręcznik + balsam</p>
+                    </div>
+                    <div class="service-card glass-card p-6 rounded-xl transition-all duration-300">
+                        <div class="flex justify-between items-start mb-2">
+                            <h4 class="font-semibold text-lg">Koloryzacja Siwizny</h4>
+                            <span class="text-[#D4AF37] font-bold text-xl whitespace-nowrap ml-4">90 zł</span>
+                        </div>
+                        <p class="text-gray-400 text-sm">Dyskretne krycie siwych włosów</p>
+                    </div>
+                    <div class="service-card glass-card p-6 rounded-xl transition-all duration-300">
+                        <div class="flex justify-between items-start mb-2">
+                            <h4 class="font-semibold text-lg">Strzyżenie Dziecięce</h4>
+                            <span class="text-[#D4AF37] font-bold text-xl whitespace-nowrap ml-4">50 zł</span>
+                        </div>
+                        <p class="text-gray-400 text-sm">Do 12 roku życia, cierpliwe podejście</p>
+                    </div>
+                    <div class="service-card glass-card p-6 rounded-xl transition-all duration-300">
+                        <div class="flex justify-between items-start mb-2">
+                            <h4 class="font-semibold text-lg">Stylizacja + Wosk</h4>
+                            <span class="text-[#D4AF37] font-bold text-xl whitespace-nowrap ml-4">40 zł</span>
+                        </div>
+                        <p class="text-gray-400 text-sm">Same modelowanie bez strzyżenia</p>
                     </div>
                 </div>
             </div>
         </div>
-    </section>
 
-    <!-- CTA KOŃCOWE -->
-    <section class="py-20 px-4 bg-gradient-to-br from-[#0066FF]/10 via-transparent to-[#FF6B00]/10 fade-in">
-        <div class="max-w-4xl mx-auto text-center">
-            <h2 class="text-4xl md:text-6xl font-bold mb-6">
-                Przestań wracać na pusto 🎯
-            </h2>
-            <p class="text-xl text-gray-300 mb-10">
-                Każdy kilometr powinien zarabiać. Zgłoś trasę i zacznij monetyzować powroty.
-            </p>
-            <a href="#formularz" 
-               class="inline-flex items-center gap-3 bg-gradient-to-r from-[#0066FF] to-[#FF6B00] px-10 py-5 rounded-2xl text-xl font-bold hover:shadow-2xl hover:shadow-[#0066FF]/40 hover:scale-105 transition-all duration-300">
-                <i data-lucide="truck" class="w-6 h-6"></i>
-                Zgłaszam powrót
+        <div class="text-center mt-12">
+            <a href="#booking" class="btn-gold text-black font-bold px-8 py-4 rounded-full text-lg inline-block">
+                Umów wizytę teraz
             </a>
         </div>
-    </section>
+    </div>
+</section>
 
-    <!-- FOOTER -->
-    <footer id="kontakt" class="bg-[#060608] border-t border-white/10 py-12 px-4">
-        <div class="max-w-7xl mx-auto">
-            <div class="grid md:grid-cols-4 gap-8 mb-8">
-                <!-- Logo i opis -->
-                <div class="md:col-span-2">
-                    <div class="flex items-center gap-2 mb-4">
-                        <i data-lucide="truck" class="w-7 h-7 text-[#0066FF]"></i>
-                        <span class="text-xl font-bold bg-gradient-to-r from-[#0066FF] to-[#FF6B00] bg-clip-text text-transparent">
-                            BackhaulPL
-                        </span>
-                    </div>
-                    <p class="text-gray-400 mb-4">
-                        Łączę kierowców mających pusty powrót z firmami potrzebującymi transportu. Uczciwie, szybko, bez pośredników.
-                    </p>
-                </div>
-                
-                <!-- Linki -->
-                <div>
-                    <h4 class="font-bold mb-4">Nawigacja</h4>
-                    <ul class="space-y-2 text-gray-400">
-                        <li><a href="#jak-to-dziala" class="hover:text-white transition">Jak to działa</a></li>
-                        <li><a href="#dla-kogo" class="hover:text-white transition">Dla kogo</a></li>
-                        <li><a href="#faq" class="hover:text-white transition">FAQ</a></li>
-                        <li><a href="#formularz" class="hover:text-white transition">Zgłoś trasę</a></li>
-                    </ul>
-                </div>
-                
-                <!-- Kontakt -->
-                <div>
-                    <h4 class="font-bold mb-4">Kontakt</h4>
-                    <ul class="space-y-3 text-gray-400">
-                        <li class="flex items-center gap-2">
-                            <i data-lucide="phone" class="w-4 h-4 text-[#0066FF]"></i>
-                            <a href="tel:+48576348632" class="hover:text-white transition">+48 576 348 632</a>
-                        </li>
-                        <li class="flex items-center gap-2">
-                            <i data-lucide="mail" class="w-4 h-4 text-[#FF6B00]"></i>
-                            <a href="mailto:maciej1910rr@proton.me" class="hover:text-white transition">maciej1910rr@proton.me</a>
-                        </li>
-                        <li class="flex items-center gap-2">
-                            <i data-lucide="message-circle" class="w-4 h-4 text-[#0066FF]"></i>
-                            <a href="https://wa.me/48576348632" target="_blank" class="hover:text-white transition">WhatsApp</a>
-                        </li>
-                    </ul>
-                </div>
+<!-- Gallery Section -->
+<section id="gallery" class="py-20 lg:py-32">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16 animate-on-scroll">
+            <span class="text-[#D4AF37] font-semibold text-sm uppercase tracking-wider">Portfolio</span>
+            <h2 class="text-4xl lg:text-6xl font-bold mt-4 mb-4">
+                Galeria <span class="gradient-gold">Naszych Prac</span>
+            </h2>
+            <p class="text-gray-400 max-w-2xl mx-auto">
+                Każda fryzura to dzieło sztuki. Zobacz efekty naszej pracy.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+            <div class="gallery-item rounded-xl overflow-hidden animate-on-scroll">
+                <img src="https://images.unsplash.com/photo-1605497788044-5a32c7078486?w=600&q=80"
+                     alt="Fryzura damska 1" class="w-full h-64 sm:h-80 object-cover">
             </div>
-            
-            <!-- Copyright -->
-            <div class="border-t border-white/10 pt-8 text-center text-gray-500">
-                <p>&copy; 2026 BackhaulPL. Wszystkie prawa zastrzeżone.</p>
+            <div class="gallery-item rounded-xl overflow-hidden animate-on-scroll">
+                <img src="https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?w=600&q=80"
+                     alt="Fryzura męska 1" class="w-full h-64 sm:h-80 object-cover">
+            </div>
+            <div class="gallery-item rounded-xl overflow-hidden animate-on-scroll">
+                <img src="https://images.unsplash.com/photo-1492106087820-71f1a00d2b11?w=600&q=80"
+                     alt="Koloryzacja" class="w-full h-64 sm:h-80 object-cover">
+            </div>
+            <div class="gallery-item rounded-xl overflow-hidden animate-on-scroll">
+                <img src="https://images.unsplash.com/photo-1622287162716-f311baa1a2b8?w=600&q=80"
+                     alt="Broda" class="w-full h-64 sm:h-80 object-cover">
+            </div>
+            <div class="gallery-item rounded-xl overflow-hidden animate-on-scroll">
+                <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?w=600&q=80"
+                     alt="Fryzura damska 2" class="w-full h-64 sm:h-80 object-cover">
+            </div>
+            <div class="gallery-item rounded-xl overflow-hidden animate-on-scroll">
+                <img src="https://images.unsplash.com/photo-1519699047748-de8e457a634e?w=600&q=80"
+                     alt="Stylizacja" class="w-full h-64 sm:h-80 object-cover">
+            </div>
+            <div class="gallery-item rounded-xl overflow-hidden animate-on-scroll">
+                <img src="https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?w=600&q=80"
+                     alt="Salon" class="w-full h-64 sm:h-80 object-cover">
+            </div>
+            <div class="gallery-item rounded-xl overflow-hidden animate-on-scroll">
+                <img src="https://images.unsplash.com/photo-1587778082149-bd5b1bf5d3fa?w=600&q=80"
+                     alt="Fryzjer" class="w-full h-64 sm:h-80 object-cover">
             </div>
         </div>
-    </footer>
+    </div>
+</section>
 
-    <!-- STICKY PRZYCISK ZADZWOŃ - MOBILE ONLY -->
-    <a href="tel:+48576348632" 
-       class="fixed bottom-6 right-6 md:hidden z-50 bg-gradient-to-r from-[#0066FF] to-[#FF6B00] w-14 h-14 rounded-full flex items-center justify-center shadow-2xl shadow-[#0066FF]/50 hover:scale-110 transition-transform duration-300">
-        <i data-lucide="phone" class="w-6 h-6"></i>
-    </a>
+<!-- Reviews Section -->
+<section id="reviews" class="py-20 lg:py-32 bg-[#151515]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16 animate-on-scroll">
+            <span class="text-[#D4AF37] font-semibold text-sm uppercase tracking-wider">Opinie</span>
+            <h2 class="text-4xl lg:text-6xl font-bold mt-4 mb-4">
+                Co mówią <span class="gradient-gold">Klienci</span>
+            </h2>
+        </div>
 
-    <!-- JAVASCRIPT -->
-    <script>
-        // Inicjalizacja ikon Lucide
-        lucide.createIcons();
-        
-        // Menu mobilne toggle
-        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
-        const mobileMenu = document.getElementById('mobile-menu');
-        
-        mobileMenuBtn.addEventListener('click', () => {
-            mobileMenu.classList.toggle('hidden');
-        });
-        
-        // Zamknij menu po kliknięciu linka
-        document.querySelectorAll('#mobile-menu a').forEach(link => {
-            link.addEventListener('click', () => {
-                mobileMenu.classList.add('hidden');
-            });
-        });
-        
-        // FAQ Accordion
-        document.querySelectorAll('.faq-toggle').forEach(button => {
-            button.addEventListener('click', () => {
-                const content = button.nextElementSibling;
-                const icon = button.querySelector('[data-lucide="chevron-down"]');
-                
-                // Toggle content
-                content.classList.toggle('hidden');
-                
-                // Rotacja ikony
-                if (content.classList.contains('hidden')) {
-                    icon.style.transform = 'rotate(0deg)';
-                } else {
-                    icon.style.transform = 'rotate(180deg)';
-                }
-            });
-        });
-        
-        // Fade-in animacja przy scrollu
-        const observerOptions = {
-            threshold: 0.1,
-            rootMargin: '0px 0px -50px 0px'
-        };
-        
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('visible');
-                }
-            });
-        }, observerOptions);
-        
-        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
-        
-        // Smooth scroll dla wszystkich linków #hash
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                const target = document.querySelector(this.getAttribute('href'));
-                if (target) {
-                    const offset = 80; // wysokość navbaru
-                    const targetPosition = target.offsetTop - offset;
-                    window.scrollTo({
-                        top: targetPosition,
-                        behavior: 'smooth'
-                    });
-                }
-            });
-        });
-    </script>
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+            <div class="glass-card p-8 rounded-2xl animate-on-scroll">
+                <div class="flex items-center gap-1 mb-4">
+                    <i data-lucide="star" class="w-5 h-5 fill-[#D4AF37] text-[#D4AF37]"></i>
+                    <i data-lucide="star" class="w-5 h-5 fill-[#D4AF37] text-[#D4AF37]"></i>
+                    <i data-lucide="star" class="w-5 h-5 fill-[#D4AF37] text-[#D4AF37]"></i>
+                    <i data-lucide="star" class="w-5 h-5 fill-[#D4AF37] text-[#D4AF37]"></i>
+                    <i data-lucide="star" class="w-5 h-5 fill-[#D4AF37] text-[#D4AF37]"></i>
+                </div>
+                <p class="text-gray-300 mb-6 leading-relaxed">
+                    "Najlepszy salon w Radomiu! Pani Ania to czarodziejka - zawsze wychodzę zachwycona.
+                    Koloryzacja perfekcyjna, strzyżenie idealne. Polecam w 100%!"
+                </p>
+                <div class="flex items-center gap-3">
+                    <div class="w-12 h-12 rounded-full bg-[#D4AF37]/20 flex items-center justify-center font-bold text-[#D4AF37]">
+                        MK
+                    </div>
+                    <div>
+                        <div class="font-semibold">Magdalena K.</div>
+                        <div class="text-gray-400 text-sm">Klientka od 3 lat</div>
+                    </div>
+                </div>
+            </div>
 
-</body>
-</html>
+            <div class="glass-card p-8 rounded-2xl animate-on-scroll">
+                <div class="flex items-center gap-1 mb-4">
+                    <i data-lucide="star" class="w-5 h-5 fill-[#D4AF37] text-[#D4AF37]"></i>
+                    <i data-lucide="star" class="w-5 h-5 fill-[#D4AF37] text-[#D4AF37]"></i>
+                    <i data-lucide="star" class="w-5 h-5 fill-[#D4AF37] text-[#D4AF37]"></i>
+                    <i data-lucide="star" class="w-5 h-5 fill-[#D4AF37] text-[#D4AF37]"></i>
+                    <i data-lucide="star" class="w-5 h-5 fill-[#D4AF37] text-[#D4AF37]"></i>
+                </div>
+                <p class="text-gray-300 mb-6 leading-relaxed">
+                    "Profesjonalizm na najwyższym poziomie. Panowie wiedzą co robią - strzyżenie i broda
+                    zawsze dopracowane w każdym calu. Atmosfera super, kawa też!"
+                </p>
+                <div class="flex items-center gap-3">
+                    <div class="w-12 h-12 rounded-full bg-[#D4AF37]/20 flex items-center justify-center font-bold text-[#D4AF37]">
+                        TN
+                    </div>
+                    <div>
+                        <div class="font-semibold">Tomasz N.</div>
+                        <div class="text-gray-400 text-sm">Stały klient</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="glass-card p-8 rounded-2xl animate-on-scroll">
+                <div class="flex items-center gap-1 mb-4">
+                    <i data-lucide="star" class="w-5 h-5 fill-[#D4AF37] text-[#D4AF37]"></i>
+                    <i data-lucide="star" class="w-5 h-5 fill-[#D4AF37] text-[#D4AF37]"></i>
+                    <i data-lucide="star" class="w-5 h-5 fill-[#D4AF37] text-[#D4AF37]"></i>
+                    <i data-lucide="star" class="w-5 h-5 fill-[#D4AF37] text-[#D4AF37]"></i>
+                    <i data-lucide="star" class="w-5 h-5 fill-[#D4AF37] text-[#D4AF37]"></i>
+                </div>
+                <p class="text-gray-300 mb-6 leading-relaxed">
+                    "Robiłam upięcie ślubne i byłam zachwycona! Fryzura trzymała się całą noc,
+                    a wszyscy komplementowali. Dziękuję za przepiękny dzień!"
+                </p>
+                <div class="flex items-center gap-3">
+                    <div class="w-12 h-12 rounded-full bg-[#D4AF37]/20 flex items-center justify-center font-bold text-[#D4AF37]">
+                        AJ
+                    </div>
+                    <div>
+                        <div class="font-semibold">Agnieszka J.</div>
+                        <div class="text-gray-400 text-sm">Panna Młoda 2024</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Booking Section -->
+<section id="booking" class="py-20 lg:py-32">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-start">
+            <div class="animate-on-scroll">
+                <span class="text-[#D4AF37] font-semibold text-sm uppercase tracking-wider">Rezerwacja</span>
+                <h2 class="text-4xl lg:text-6xl font-bold mt-4 mb-6">
+                    Umów wizytę <span class="gradient-gold">Online</span>
