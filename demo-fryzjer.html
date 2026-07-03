@@ -15,41 +15,30 @@
         --black: #0A0A0A;
         --dark: #151515;
     }
-
-    * {
-        scroll-behavior: smooth;
-    }
-
+    * { scroll-behavior: smooth; }
     body {
         font-family: 'Poppins', sans-serif;
         background: var(--black);
         color: white;
         overflow-x: hidden;
     }
-
-    h1, h2, h3, h4 {
-        font-family: 'Playfair Display', serif;
-    }
-
+    h1, h2, h3, h4 { font-family: 'Playfair Display', serif; }
    .gradient-gold {
         background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%);
         -webkit-background-clip: text;
         -webkit-text-fill-color: transparent;
         background-clip: text;
     }
-
    .btn-gold {
         background: linear-gradient(135deg, var(--gold) 0%, #B8941F 100%);
         transition: all 0.3s ease;
         position: relative;
         overflow: hidden;
     }
-
    .btn-gold:hover {
         transform: translateY(-2px);
         box-shadow: 0 10px 30px rgba(212, 175, 55, 0.4);
     }
-
    .btn-gold::before {
         content: '';
         position: absolute;
@@ -60,49 +49,31 @@
         background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
         transition: left 0.5s;
     }
-
-   .btn-gold:hover::before {
-        left: 100%;
-    }
-
+   .btn-gold:hover::before { left: 100%; }
    .glass-card {
         background: rgba(21, 21, 21, 0.6);
         backdrop-filter: blur(10px);
         border: 1px solid rgba(212, 175, 55, 0.2);
     }
-
    .nav-scrolled {
         background: rgba(10, 10, 10, 0.95);
         backdrop-filter: blur(20px);
         box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
     }
-
     @keyframes fadeInUp {
-        from {
-            opacity: 0;
-            transform: translateY(30px);
-        }
-        to {
-            opacity: 1;
-            transform: translateY(0);
-        }
+        from { opacity: 0; transform: translateY(30px); }
+        to { opacity: 1; transform: translateY(0); }
     }
-
    .animate-on-scroll {
         opacity: 0;
         transition: opacity 0.6s ease, transform 0.6s ease;
     }
-
-   .animate-on-scroll.visible {
-        animation: fadeInUp 0.8s ease forwards;
-    }
-
+   .animate-on-scroll.visible { animation: fadeInUp 0.8s ease forwards; }
    .gallery-item {
         position: relative;
         overflow: hidden;
         cursor: pointer;
     }
-
    .gallery-item::after {
         content: '';
         position: absolute;
@@ -111,59 +82,23 @@
         opacity: 0;
         transition: opacity 0.3s ease;
     }
-
-   .gallery-item:hover::after {
-        opacity: 1;
-    }
-
-   .gallery-item img {
-        transition: transform 0.5s ease;
-    }
-
-   .gallery-item:hover img {
-        transform: scale(1.1);
-    }
-
+   .gallery-item:hover::after { opacity: 1; }
+   .gallery-item img { transition: transform 0.5s ease; }
+   .gallery-item:hover img { transform: scale(1.1); }
    .service-card:hover {
         border-color: var(--gold);
         transform: translateY(-5px);
     }
-
-   .gold-border {
-        position: relative;
-    }
-
-   .gold-border::before {
-        content: '';
-        position: absolute;
-        inset: 0;
-        padding: 2px;
-        background: linear-gradient(135deg, var(--gold), transparent, var(--gold));
-        -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-        -webkit-mask-composite: xor;
-        mask-composite: exclude;
-        opacity: 0;
-        transition: opacity 0.3s;
-    }
-
-   .gold-border:hover::before {
-        opacity: 1;
-    }
-
     input:focus, textarea:focus, select:focus {
         outline: none;
         border-color: var(--gold)!important;
         box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.1);
     }
-
    .mobile-menu {
         transform: translateX(100%);
         transition: transform 0.3s ease;
     }
-
-   .mobile-menu.open {
-        transform: translateX(0);
-    }
+   .mobile-menu.open { transform: translateX(0); }
 </style>
 </head>
 <body>
@@ -178,7 +113,6 @@
                     <span class="text-white text-sm block leading-none -mt-1">Radom</span>
                 </span>
             </div>
-
             <div class="hidden lg:flex items-center space-x-8">
                 <a href="#home" class="hover:text-[#D4AF37] transition-colors">Start</a>
                 <a href="#about" class="hover:text-[#D4AF37] transition-colors">O nas</a>
@@ -186,11 +120,8 @@
                 <a href="#gallery" class="hover:text-[#D4AF37] transition-colors">Galeria</a>
                 <a href="#reviews" class="hover:text-[#D4AF37] transition-colors">Opinie</a>
                 <a href="#contact" class="hover:text-[#D4AF37] transition-colors">Kontakt</a>
-                <a href="#booking" class="btn-gold text-black font-semibold px-6 py-2.5 rounded-full">
-                    Umów wizytę
-                </a>
+                <a href="#booking" class="btn-gold text-black font-semibold px-6 py-2.5 rounded-full">Umów wizytę</a>
             </div>
-
             <button id="mobile-menu-btn" class="lg:hidden text-white">
                 <i data-lucide="menu" class="w-7 h-7"></i>
             </button>
@@ -202,9 +133,7 @@
 <div id="mobile-menu" class="mobile-menu fixed top-0 right-0 h-full w-80 bg-[#0A0A0A] z-[60] p-8 lg:hidden">
     <div class="flex justify-between items-center mb-12">
         <span class="text-xl font-bold gradient-gold">Menu</span>
-        <button id="close-menu-btn">
-            <i data-lucide="x" class="w-7 h-7 text-white"></i>
-        </button>
+        <button id="close-menu-btn"><i data-lucide="x" class="w-7 h-7 text-white"></i></button>
     </div>
     <div class="flex flex-col space-y-6">
         <a href="#home" class="text-lg hover:text-[#D4AF37] transition-colors mobile-link">Start</a>
@@ -213,62 +142,33 @@
         <a href="#gallery" class="text-lg hover:text-[#D4AF37] transition-colors mobile-link">Galeria</a>
         <a href="#reviews" class="text-lg hover:text-[#D4AF37] transition-colors mobile-link">Opinie</a>
         <a href="#contact" class="text-lg hover:text-[#D4AF37] transition-colors mobile-link">Kontakt</a>
-        <a href="#booking" class="btn-gold text-black font-semibold px-6 py-3 rounded-full text-center mobile-link">
-            Umów wizytę
-        </a>
+        <a href="#booking" class="btn-gold text-black font-semibold px-6 py-3 rounded-full text-center mobile-link">Umów wizytę</a>
     </div>
 </div>
 
 <!-- Hero Section -->
 <section id="home" class="relative min-h-screen flex items-center justify-center overflow-hidden">
     <div class="absolute inset-0 z-0">
-        <img src="https://images.unsplash.com/photo-1562322140-8baeececf3df?w=1920&q=80"
-             alt="Salon fryzjerski"
-             class="w-full h-full object-cover opacity-40">
+        <img src="https://images.unsplash.com/photo-1562322140-8baeececf3df?w=1920&q=80" alt="Salon fryzjerski" class="w-full h-full object-cover opacity-40">
         <div class="absolute inset-0 bg-gradient-to-b from-[#0A0A0A]/80 via-[#0A0A0A]/60 to-[#0A0A0A]"></div>
     </div>
-
     <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-32 text-center">
         <div class="animate-on-scroll">
-            <span class="inline-block px-4 py-2 rounded-full glass-card text-[#D4AF37] text-sm font-medium mb-6">
-                #1 Salon w Radomiu
-            </span>
-            <h1 class="text-5xl sm:text-6xl lg:text-8xl font-black mb-6 leading-tight">
-                Twój styl.<br>
-                <span class="gradient-gold">Nasza pasja.</span>
-            </h1>
-            <p class="text-lg sm:text-xl text-gray-300 max-w-2xl mx-auto mb-10 leading-relaxed">
-                Profesjonalny salon fryzjerski damsko-męski w sercu Radomia.
-                Gwarantujemy najwyższą jakość, najnowsze trendy i atmosferę, do której chce się wracać.
-            </p>
+            <span class="inline-block px-4 py-2 rounded-full glass-card text-[#D4AF37] text-sm font-medium mb-6">#1 Salon w Radomiu</span>
+            <h1 class="text-5xl sm:text-6xl lg:text-8xl font-black mb-6 leading-tight">Twój styl.<br><span class="gradient-gold">Nasza pasja.</span></h1>
+            <p class="text-lg sm:text-xl text-gray-300 max-w-2xl mx-auto mb-10 leading-relaxed">Profesjonalny salon fryzjerski damsko-męski w sercu Radomia. Gwarantujemy najwyższą jakość, najnowsze trendy i atmosferę, do której chce się wracać.</p>
             <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
-                <a href="#booking" class="btn-gold text-black font-bold px-8 py-4 rounded-full text-lg w-full sm:w-auto">
-                    Umów wizytę online
-                </a>
-                <a href="#services" class="glass-card px-8 py-4 rounded-full text-lg font-medium hover:border-[#D4AF37] transition-all w-full sm:w-auto">
-                    Zobacz cennik
-                </a>
+                <a href="#booking" class="btn-gold text-black font-bold px-8 py-4 rounded-full text-lg w-full sm:w-auto">Umów wizytę online</a>
+                <a href="#services" class="glass-card px-8 py-4 rounded-full text-lg font-medium hover:border-[#D4AF37] transition-all w-full sm:w-auto">Zobacz cennik</a>
             </div>
             <div class="flex justify-center gap-8 mt-16 flex-wrap">
-                <div class="text-center">
-                    <div class="text-4xl font-bold gradient-gold">15+</div>
-                    <div class="text-gray-400 text-sm mt-1">Lat doświadczenia</div>
-                </div>
-                <div class="text-center">
-                    <div class="text-4xl font-bold gradient-gold">5000+</div>
-                    <div class="text-gray-400 text-sm mt-1">Zadowolonych klientów</div>
-                </div>
-                <div class="text-center">
-                    <div class="text-4xl font-bold gradient-gold">4.9★</div>
-                    <div class="text-gray-400 text-sm mt-1">Średnia ocena</div>
-                </div>
+                <div class="text-center"><div class="text-4xl font-bold gradient-gold">15+</div><div class="text-gray-400 text-sm mt-1">Lat doświadczenia</div></div>
+                <div class="text-center"><div class="text-4xl font-bold gradient-gold">5000+</div><div class="text-gray-400 text-sm mt-1">Zadowolonych klientów</div></div>
+                <div class="text-center"><div class="text-4xl font-bold gradient-gold">4.9★</div><div class="text-gray-400 text-sm mt-1">Średnia ocena</div></div>
             </div>
         </div>
     </div>
-
-    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce">
-        <i data-lucide="chevron-down" class="w-8 h-8 text-[#D4AF37]"></i>
-    </div>
+    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce"><i data-lucide="chevron-down" class="w-8 h-8 text-[#D4AF37]"></i></div>
 </section>
 
 <!-- About Section -->
@@ -277,76 +177,24 @@
         <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
             <div class="animate-on-scroll">
                 <span class="text-[#D4AF37] font-semibold text-sm uppercase tracking-wider">Poznaj nas</span>
-                <h2 class="text-4xl lg:text-6xl font-bold mt-4 mb-6">
-                    Dlaczego <span class="gradient-gold">Studio Styl?</span>
-                </h2>
-                <p class="text-gray-300 text-lg leading-relaxed mb-6">
-                    Studio Styl to więcej niż zwykły salon fryzjerski. To miejsce, gdzie łączymy kunszt fryzjerski
-                    z najnowszymi trendami światowymi. Nasz zespół to certyfikowani styliści z pasją do tworzenia
-                    niepowtarzalnych fryzur.
-                </p>
-                <p class="text-gray-300 text-lg leading-relaxed mb-8">
-                    Pracujemy wyłącznie na premium kosmetykach L'Oréal, Kerastase i Davines.
-                    Każda wizyta to indywidualne podejście i gwarancja satysfakcji.
-                </p>
+                <h2 class="text-4xl lg:text-6xl font-bold mt-4 mb-6">Dlaczego <span class="gradient-gold">Studio Styl?</span></h2>
+                <p class="text-gray-300 text-lg leading-relaxed mb-6">Studio Styl to więcej niż zwykły salon fryzjerski. To miejsce, gdzie łączymy kunszt fryzjerski z najnowszymi trendami światowymi. Nasz zespół to certyfikowani styliści z pasją do tworzenia niepowtarzalnych fryzur.</p>
+                <p class="text-gray-300 text-lg leading-relaxed mb-8">Pracujemy wyłącznie na premium kosmetykach L'Oréal, Kerastase i Davines. Każda wizyta to indywidualne podejście i gwarancja satysfakcji.</p>
                 <div class="grid sm:grid-cols-2 gap-6">
-                    <div class="flex gap-4">
-                        <div class="flex-shrink-0 w-12 h-12 rounded-full bg-[#D4AF37]/10 flex items-center justify-center">
-                            <i data-lucide="sparkles" class="w-6 h-6 text-[#D4AF37]"></i>
-                        </div>
-                        <div>
-                            <h4 class="font-semibold mb-1">Premium Produkty</h4>
-                            <p class="text-gray-400 text-sm">Tylko najlepsze marki</p>
-                        </div>
-                    </div>
-                    <div class="flex gap-4">
-                        <div class="flex-shrink-0 w-12 h-12 rounded-full bg-[#D4AF37]/10 flex items-center justify-center">
-                            <i data-lucide="award" class="w-6 h-6 text-[#D4AF37]"></i>
-                        </div>
-                        <div>
-                            <h4 class="font-semibold mb-1">Certyfikacja</h4>
-                            <p class="text-gray-400 text-sm">Ciągłe szkolenia</p>
-                        </div>
-                    </div>
-                    <div class="flex gap-4">
-                        <div class="flex-shrink-0 w-12 h-12 rounded-full bg-[#D4AF37]/10 flex items-center justify-center">
-                            <i data-lucide="heart" class="w-6 h-6 text-[#D4AF37]"></i>
-                        </div>
-                        <div>
-                            <h4 class="font-semibold mb-1">Pasja</h4>
-                            <p class="text-gray-400 text-sm">Kochamy to co robimy</p>
-                        </div>
-                    </div>
-                    <div class="flex gap-4">
-                        <div class="flex-shrink-0 w-12 h-12 rounded-full bg-[#D4AF37]/10 flex items-center justify-center">
-                            <i data-lucide="clock" class="w-6 h-6 text-[#D4AF37]"></i>
-                        </div>
-                        <div>
-                            <h4 class="font-semibold mb-1">Punktualność</h4>
-                            <p class="text-gray-400 text-sm">Szanujemy Twój czas</p>
-                        </div>
-                    </div>
+                    <div class="flex gap-4"><div class="flex-shrink-0 w-12 h-12 rounded-full bg-[#D4AF37]/10 flex items-center justify-center"><i data-lucide="sparkles" class="w-6 h-6 text-[#D4AF37]"></i></div><div><h4 class="font-semibold mb-1">Premium Produkty</h4><p class="text-gray-400 text-sm">Tylko najlepsze marki</p></div></div>
+                    <div class="flex gap-4"><div class="flex-shrink-0 w-12 h-12 rounded-full bg-[#D4AF37]/10 flex items-center justify-center"><i data-lucide="award" class="w-6 h-6 text-[#D4AF37]"></i></div><div><h4 class="font-semibold mb-1">Certyfikacja</h4><p class="text-gray-400 text-sm">Ciągłe szkolenia</p></div></div>
+                    <div class="flex gap-4"><div class="flex-shrink-0 w-12 h-12 rounded-full bg-[#D4AF37]/10 flex items-center justify-center"><i data-lucide="heart" class="w-6 h-6 text-[#D4AF37]"></i></div><div><h4 class="font-semibold mb-1">Pasja</h4><p class="text-gray-400 text-sm">Kochamy to co robimy</p></div></div>
+                    <div class="flex gap-4"><div class="flex-shrink-0 w-12 h-12 rounded-full bg-[#D4AF37]/10 flex items-center justify-center"><i data-lucide="clock" class="w-6 h-6 text-[#D4AF37]"></i></div><div><h4 class="font-semibold mb-1">Punktualność</h4><p class="text-gray-400 text-sm">Szanujemy Twój czas</p></div></div>
                 </div>
             </div>
-
             <div class="animate-on-scroll relative">
                 <div class="grid grid-cols-2 gap-4">
-                    <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=600&q=80"
-                         alt="Fryzjer przy pracy"
-                         class="rounded-2xl h-64 object-cover w-full">
-                    <img src="https://images.unsplash.com/photo-1634449571010-02389ed0f9b0?w=600&q=80"
-                         alt="Salon wnętrze"
-                         class="rounded-2xl h-64 object-cover w-full mt-8">
+                    <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=600&q=80" alt="Fryzjer przy pracy" class="rounded-2xl h-64 object-cover w-full">
+                    <img src="https://images.unsplash.com/photo-1634449571010-02389ed0f9b0?w=600&q=80" alt="Salon wnętrze" class="rounded-2xl h-64 object-cover w-full mt-8">
                 </div>
                 <div class="absolute -bottom-6 -left-6 glass-card p-6 rounded-2xl max-w-xs">
                     <div class="flex items-center gap-3 mb-2">
-                        <div class="flex">
-                            <i data-lucide="star" class="w-5 h-5 fill-[#D4AF37] text-[#D4AF37]"></i>
-                            <i data-lucide="star" class="w-5 h-5 fill-[#D4AF37] text-[#D4AF37]"></i>
-                            <i data-lucide="star" class="w-5 h-5 fill-[#D4AF37] text-[#D4AF37]"></i>
-                            <i data-lucide="star" class="w-5 h-5 fill-[#D4AF37] text-[#D4AF37]"></i>
-                            <i data-lucide="star" class="w-5 h-5 fill-[#D4AF37] text-[#D4AF37]"></i>
-                        </div>
+                        <div class="flex"><i data-lucide="star" class="w-5 h-5 fill-[#D4AF37] text-[#D4AF37]"></i><i data-lucide="star" class="w-5 h-5 fill-[#D4AF37] text-[#D4AF37]"></i><i data-lucide="star" class="w-5 h-5 fill-[#D4AF37] text-[#D4AF37]"></i><i data-lucide="star" class="w-5 h-5 fill-[#D4AF37] text-[#D4AF37]"></i><i data-lucide="star" class="w-5 h-5 fill-[#D4AF37] text-[#D4AF37]"></i></div>
                         <span class="font-bold">4.9/5</span>
                     </div>
                     <p class="text-sm text-gray-300">Ponad 500 opinii Google</p>
@@ -361,125 +209,33 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center mb-16 animate-on-scroll">
             <span class="text-[#D4AF37] font-semibold text-sm uppercase tracking-wider">Cennik</span>
-            <h2 class="text-4xl lg:text-6xl font-bold mt-4 mb-4">
-                Nasze <span class="gradient-gold">Usługi</span>
-            </h2>
-            <p class="text-gray-400 max-w-2xl mx-auto">
-                Transparentne ceny. Najwyższa jakość. Zero kompromisów.
-            </p>
+            <h2 class="text-4xl lg:text-6xl font-bold mt-4 mb-4">Nasze <span class="gradient-gold">Usługi</span></h2>
+            <p class="text-gray-400 max-w-2xl mx-auto">Transparentne ceny. Najwyższa jakość. Zero kompromisów.</p>
         </div>
-
         <div class="grid lg:grid-cols-2 gap-8 lg:gap-12">
-            <!-- Usługi Damskie -->
             <div class="animate-on-scroll">
-                <div class="flex items-center gap-3 mb-8">
-                    <i data-lucide="venus" class="w-8 h-8 text-[#D4AF37]"></i>
-                    <h3 class="text-3xl font-bold">Usługi Damskie</h3>
-                </div>
+                <div class="flex items-center gap-3 mb-8"><i data-lucide="venus" class="w-8 h-8 text-[#D4AF37]"></i><h3 class="text-3xl font-bold">Usługi Damskie</h3></div>
                 <div class="space-y-4">
-                    <div class="service-card glass-card p-6 rounded-xl transition-all duration-300 gold-border">
-                        <div class="flex justify-between items-start mb-2">
-                            <h4 class="font-semibold text-lg">Strzyżenie + Modelowanie</h4>
-                            <span class="text-[#D4AF37] font-bold text-xl whitespace-nowrap ml-4">120 zł</span>
-                        </div>
-                        <p class="text-gray-400 text-sm">Konsultacja, mycie, strzyżenie, stylizacja</p>
-                    </div>
-                    <div class="service-card glass-card p-6 rounded-xl transition-all duration-300">
-                        <div class="flex justify-between items-start mb-2">
-                            <h4 class="font-semibold text-lg">Koloryzacja Jednolita</h4>
-                            <span class="text-[#D4AF37] font-bold text-xl whitespace-nowrap ml-4">180-250 zł</span>
-                        </div>
-                        <p class="text-gray-400 text-sm">Farba premium + mycie + modelowanie</p>
-                    </div>
-                    <div class="service-card glass-card p-6 rounded-xl transition-all duration-300">
-                        <div class="flex justify-between items-start mb-2">
-                            <h4 class="font-semibold text-lg">Balayage / Ombre</h4>
-                            <span class="text-[#D4AF37] font-bold text-xl whitespace-nowrap ml-4">350-450 zł</span>
-                        </div>
-                        <p class="text-gray-400 text-sm">Technika rozjaśniania + tonowanie + stylizacja</p>
-                    </div>
-                    <div class="service-card glass-card p-6 rounded-xl transition-all duration-300">
-                        <div class="flex justify-between items-start mb-2">
-                            <h4 class="font-semibold text-lg">Keratyowe Prostowanie</h4>
-                            <span class="text-[#D4AF37] font-bold text-xl whitespace-nowrap ml-4">400 zł</span>
-                        </div>
-                        <p class="text-gray-400 text-sm">Zabieg wygładzający do 3 miesięcy</p>
-                    </div>
-                    <div class="service-card glass-card p-6 rounded-xl transition-all duration-300">
-                        <div class="flex justify-between items-start mb-2">
-                            <h4 class="font-semibold text-lg">Upięcie Okolicznościowe</h4>
-                            <span class="text-[#D4AF37] font-bold text-xl whitespace-nowrap ml-4">150-250 zł</span>
-                        </div>
-                        <p class="text-gray-400 text-sm">Ślub, wesele, studniówka - kreacja na zamówienie</p>
-                    </div>
-                    <div class="service-card glass-card p-6 rounded-xl transition-all duration-300">
-                        <div class="flex justify-between items-start mb-2">
-                            <h4 class="font-semibold text-lg">Botox do Włosów</h4>
-                            <span class="text-[#D4AF37] font-bold text-xl whitespace-nowrap ml-4">200 zł</span>
-                        </div>
-                        <p class="text-gray-400 text-sm">Regeneracja i odbudowa struktury włosa</p>
-                    </div>
+                    <div class="service-card glass-card p-6 rounded-xl transition-all duration-300"><div class="flex justify-between items-start mb-2"><h4 class="font-semibold text-lg">Strzyżenie + Modelowanie</h4><span class="text-[#D4AF37] font-bold text-xl whitespace-nowrap ml-4">120 zł</span></div><p class="text-gray-400 text-sm">Konsultacja, mycie, strzyżenie, stylizacja</p></div>
+                    <div class="service-card glass-card p-6 rounded-xl transition-all duration-300"><div class="flex justify-between items-start mb-2"><h4 class="font-semibold text-lg">Koloryzacja Jednolita</h4><span class="text-[#D4AF37] font-bold text-xl whitespace-nowrap ml-4">180-250 zł</span></div><p class="text-gray-400 text-sm">Farba premium + mycie + modelowanie</p></div>
+                    <div class="service-card glass-card p-6 rounded-xl transition-all duration-300"><div class="flex justify-between items-start mb-2"><h4 class="font-semibold text-lg">Balayage / Ombre</h4><span class="text-[#D4AF37] font-bold text-xl whitespace-nowrap ml-4">350-450 zł</span></div><p class="text-gray-400 text-sm">Technika rozjaśniania + tonowanie + stylizacja</p></div>
+                    <div class="service-card glass-card p-6 rounded-xl transition-all duration-300"><div class="flex justify-between items-start mb-2"><h4 class="font-semibold text-lg">Keratyowe Prostowanie</h4><span class="text-[#D4AF37] font-bold text-xl whitespace-nowrap ml-4">400 zł</span></div><p class="text-gray-400 text-sm">Zabieg wygładzający do 3 miesięcy</p></div>
+                    <div class="service-card glass-card p-6 rounded-xl transition-all duration-300"><div class="flex justify-between items-start mb-2"><h4 class="font-semibold text-lg">Upięcie Okolicznościowe</h4><span class="text-[#D4AF37] font-bold text-xl whitespace-nowrap ml-4">150-250 zł</span></div><p class="text-gray-400 text-sm">Ślub, wesele, studniówka - kreacja na zamówienie</p></div>
+                    <div class="service-card glass-card p-6 rounded-xl transition-all duration-300"><div class="flex justify-between items-start mb-2"><h4 class="font-semibold text-lg">Botox do Włosów</h4><span class="text-[#D4AF37] font-bold text-xl whitespace-nowrap ml-4">200 zł</span></div><p class="text-gray-400 text-sm">Regeneracja i odbudowa struktury włosa</p></div>
                 </div>
-            </div>
-
-            <!-- Usługi Męskie -->
             <div class="animate-on-scroll">
-                <div class="flex items-center gap-3 mb-8">
-                    <i data-lucide="mars" class="w-8 h-8 text-[#D4AF37]"></i>
-                    <h3 class="text-3xl font-bold">Usługi Męskie</h3>
-                </div>
+                <div class="flex items-center gap-3 mb-8"><i data-lucide="mars" class="w-8 h-8 text-[#D4AF37]"></i><h3 class="text-3xl font-bold">Usługi Męskie</h3></div>
                 <div class="space-y-4">
-                    <div class="service-card glass-card p-6 rounded-xl transition-all duration-300">
-                        <div class="flex justify-between items-start mb-2">
-                            <h4 class="font-semibold text-lg">Strzyżenie Klasyczne</h4>
-                            <span class="text-[#D4AF37] font-bold text-xl whitespace-nowrap ml-4">70 zł</span>
-                        </div>
-                        <p class="text-gray-400 text-sm">Mycie, strzyżenie maszynką i nożyczkami, stylizacja</p>
-                    </div>
-                    <div class="service-card glass-card p-6 rounded-xl transition-all duration-300">
-                        <div class="flex justify-between items-start mb-2">
-                            <h4 class="font-semibold text-lg">Strzyżenie + Broda</h4>
-                            <span class="text-[#D4AF37] font-bold text-xl whitespace-nowrap ml-4">100 zł</span>
-                        </div>
-                        <p class="text-gray-400 text-sm">Kompleksowa stylizacja + trymowanie brody</p>
-                    </div>
-                    <div class="service-card glass-card p-6 rounded-xl transition-all duration-300">
-                        <div class="flex justify-between items-start mb-2">
-                            <h4 class="font-semibold text-lg">Golenie Brzytwą</h4>
-                            <span class="text-[#D4AF37] font-bold text-xl whitespace-nowrap ml-4">60 zł</span>
-                        </div>
-                        <p class="text-gray-400 text-sm">Tradycyjne golenie + gorący ręcznik + balsam</p>
-                    </div>
-                    <div class="service-card glass-card p-6 rounded-xl transition-all duration-300">
-                        <div class="flex justify-between items-start mb-2">
-                            <h4 class="font-semibold text-lg">Koloryzacja Siwizny</h4>
-                            <span class="text-[#D4AF37] font-bold text-xl whitespace-nowrap ml-4">90 zł</span>
-                        </div>
-                        <p class="text-gray-400 text-sm">Dyskretne krycie siwych włosów</p>
-                    </div>
-                    <div class="service-card glass-card p-6 rounded-xl transition-all duration-300">
-                        <div class="flex justify-between items-start mb-2">
-                            <h4 class="font-semibold text-lg">Strzyżenie Dziecięce</h4>
-                            <span class="text-[#D4AF37] font-bold text-xl whitespace-nowrap ml-4">50 zł</span>
-                        </div>
-                        <p class="text-gray-400 text-sm">Do 12 roku życia, cierpliwe podejście</p>
-                    </div>
-                    <div class="service-card glass-card p-6 rounded-xl transition-all duration-300">
-                        <div class="flex justify-between items-start mb-2">
-                            <h4 class="font-semibold text-lg">Stylizacja + Wosk</h4>
-                            <span class="text-[#D4AF37] font-bold text-xl whitespace-nowrap ml-4">40 zł</span>
-                        </div>
-                        <p class="text-gray-400 text-sm">Same modelowanie bez strzyżenia</p>
-                    </div>
+                    <div class="service-card glass-card p-6 rounded-xl transition-all duration-300"><div class="flex justify-between items-start mb-2"><h4 class="font-semibold text-lg">Strzyżenie Klasyczne</h4><span class="text-[#D4AF37] font-bold text-xl whitespace-nowrap ml-4">70 zł</span></div><p class="text-gray-400 text-sm">Mycie, strzyżenie maszynką i nożyczkami, stylizacja</p></div>
+                    <div class="service-card glass-card p-6 rounded-xl transition-all duration-300"><div class="flex justify-between items-start mb-2"><h4 class="font-semibold text-lg">Strzyżenie + Broda</h4><span class="text-[#D4AF37] font-bold text-xl whitespace-nowrap ml-4">100 zł</span></div><p class="text-gray-400 text-sm">Kompleksowa stylizacja + trymowanie brody</p></div>
+                    <div class="service-card glass-card p-6 rounded-xl transition-all duration-300"><div class="flex justify-between items-start mb-2"><h4 class="font-semibold text-lg">Golenie Brzytwą</h4><span class="text-[#D4AF37] font-bold text-xl whitespace-nowrap ml-4">60 zł</span></div><p class="text-gray-400 text-sm">Tradycyjne golenie + gorący ręcznik + balsam</p></div>
+                    <div class="service-card glass-card p-6 rounded-xl transition-all duration-300"><div class="flex justify-between items-start mb-2"><h4 class="font-semibold text-lg">Koloryzacja Siwizny</h4><span class="text-[#D4AF37] font-bold text-xl whitespace-nowrap ml-4">90 zł</span></div><p class="text-gray-400 text-sm">Dyskretne krycie siwych włosów</p></div>
+                    <div class="service-card glass-card p-6 rounded-xl transition-all duration-300"><div class="flex justify-between items-start mb-2"><h4 class="font-semibold text-lg">Strzyżenie Dziecięce</h4><span class="text-[#D4AF37] font-bold text-xl whitespace-nowrap ml-4">50 zł</span></div><p class="text-gray-400 text-sm">Do 12 roku życia, cierpliwe podejście</p></div>
+                    <div class="service-card glass-card p-6 rounded-xl transition-all duration-300"><div class="flex justify-between items-start mb-2"><h4 class="font-semibold text-lg">Stylizacja + Wosk</h4><span class="text-[#D4AF37] font-bold text-xl whitespace-nowrap ml-4">40 zł</span></div><p class="text-gray-400 text-sm">Same modelowanie bez strzyżenia</p></div>
                 </div>
             </div>
         </div>
-
-        <div class="text-center mt-12">
-            <a href="#booking" class="btn-gold text-black font-bold px-8 py-4 rounded-full text-lg inline-block">
-                Umów wizytę teraz
-            </a>
-        </div>
+        <div class="text-center mt-12"><a href="#booking" class="btn-gold text-black font-bold px-8 py-4 rounded-full text-lg inline-block">Umów wizytę teraz</a></div>
     </div>
 </section>
 
@@ -488,47 +244,18 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center mb-16 animate-on-scroll">
             <span class="text-[#D4AF37] font-semibold text-sm uppercase tracking-wider">Portfolio</span>
-            <h2 class="text-4xl lg:text-6xl font-bold mt-4 mb-4">
-                Galeria <span class="gradient-gold">Naszych Prac</span>
-            </h2>
-            <p class="text-gray-400 max-w-2xl mx-auto">
-                Każda fryzura to dzieło sztuki. Zobacz efekty naszej pracy.
-            </p>
+            <h2 class="text-4xl lg:text-6xl font-bold mt-4 mb-4">Galeria <span class="gradient-gold">Naszych Prac</span></h2>
+            <p class="text-gray-400 max-w-2xl mx-auto">Każda fryzura to dzieło sztuki. Zobacz efekty naszej pracy.</p>
         </div>
-
         <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-            <div class="gallery-item rounded-xl overflow-hidden animate-on-scroll">
-                <img src="https://images.unsplash.com/photo-1605497788044-5a32c7078486?w=600&q=80"
-                     alt="Fryzura damska 1" class="w-full h-64 sm:h-80 object-cover">
-            </div>
-            <div class="gallery-item rounded-xl overflow-hidden animate-on-scroll">
-                <img src="https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?w=600&q=80"
-                     alt="Fryzura męska 1" class="w-full h-64 sm:h-80 object-cover">
-            </div>
-            <div class="gallery-item rounded-xl overflow-hidden animate-on-scroll">
-                <img src="https://images.unsplash.com/photo-1492106087820-71f1a00d2b11?w=600&q=80"
-                     alt="Koloryzacja" class="w-full h-64 sm:h-80 object-cover">
-            </div>
-            <div class="gallery-item rounded-xl overflow-hidden animate-on-scroll">
-                <img src="https://images.unsplash.com/photo-1622287162716-f311baa1a2b8?w=600&q=80"
-                     alt="Broda" class="w-full h-64 sm:h-80 object-cover">
-            </div>
-            <div class="gallery-item rounded-xl overflow-hidden animate-on-scroll">
-                <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?w=600&q=80"
-                     alt="Fryzura damska 2" class="w-full h-64 sm:h-80 object-cover">
-            </div>
-            <div class="gallery-item rounded-xl overflow-hidden animate-on-scroll">
-                <img src="https://images.unsplash.com/photo-1519699047748-de8e457a634e?w=600&q=80"
-                     alt="Stylizacja" class="w-full h-64 sm:h-80 object-cover">
-            </div>
-            <div class="gallery-item rounded-xl overflow-hidden animate-on-scroll">
-                <img src="https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?w=600&q=80"
-                     alt="Salon" class="w-full h-64 sm:h-80 object-cover">
-            </div>
-            <div class="gallery-item rounded-xl overflow-hidden animate-on-scroll">
-                <img src="https://images.unsplash.com/photo-1587778082149-bd5b1bf5d3fa?w=600&q=80"
-                     alt="Fryzjer" class="w-full h-64 sm:h-80 object-cover">
-            </div>
+            <div class="gallery-item rounded-xl overflow-hidden animate-on-scroll"><img src="https://images.unsplash.com/photo-1605497788044-5a32c7078486?w=600&q=80" alt="Fryzura damska 1" class="w-full h-64 sm:h-80 object-cover"></div>
+            <div class="gallery-item rounded-xl overflow-hidden animate-on-scroll"><img src="https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?w=600&q=80" alt="Fryzura męska 1" class="w-full h-64 sm:h-80 object-cover"></div>
+            <div class="gallery-item rounded-xl overflow-hidden animate-on-scroll"><img src="https://images.unsplash.com/photo-1492106087820-71f1a00d2b11?w=600&q=80" alt="Koloryzacja" class="w-full h-64 sm:h-80 object-cover"></div>
+            <div class="gallery-item rounded-xl overflow-hidden animate-on-scroll"><img src="https://images.unsplash.com/photo-1622287162716-f311baa1a2b8?w=600&q=80" alt="Broda" class="w-full h-64 sm:h-80 object-cover"></div>
+            <div class="gallery-item rounded-xl overflow-hidden animate-on-scroll"><img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?w=600&q=80" alt="Fryzura damska 2" class="w-full h-64 sm:h-80 object-cover"></div>
+            <div class="gallery-item rounded-xl overflow-hidden animate-on-scroll"><img src="https://images.unsplash.com/photo-1519699047748-de8e457a634e?w=600&q=80" alt="Stylizacja" class="w-full h-64 sm:h-80 object-cover"></div>
+            <div class="gallery-item rounded-xl overflow-hidden animate-on-scroll"><img src="https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?w=600&q=80" alt="Salon" class="w-full h-64 sm:h-80 object-cover"></div>
+            <div class="gallery-item rounded-xl overflow-hidden animate-on-scroll"><img src="https://images.unsplash.com/photo-1587778082149-bd5b1bf5d3fa?w=600&q=80" alt="Fryzjer" class="w-full h-64 sm:h-80 object-cover"></div>
         </div>
     </div>
 </section>
@@ -538,79 +265,23 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center mb-16 animate-on-scroll">
             <span class="text-[#D4AF37] font-semibold text-sm uppercase tracking-wider">Opinie</span>
-            <h2 class="text-4xl lg:text-6xl font-bold mt-4 mb-4">
-                Co mówią <span class="gradient-gold">Klienci</span>
-            </h2>
+            <h2 class="text-4xl lg:text-6xl font-bold mt-4 mb-4">Co mówią <span class="gradient-gold">Klienci</span></h2>
         </div>
-
         <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
             <div class="glass-card p-8 rounded-2xl animate-on-scroll">
-                <div class="flex items-center gap-1 mb-4">
-                    <i data-lucide="star" class="w-5 h-5 fill-[#D4AF37] text-[#D4AF37]"></i>
-                    <i data-lucide="star" class="w-5 h-5 fill-[#D4AF37] text-[#D4AF37]"></i>
-                    <i data-lucide="star" class="w-5 h-5 fill-[#D4AF37] text-[#D4AF37]"></i>
-                    <i data-lucide="star" class="w-5 h-5 fill-[#D4AF37] text-[#D4AF37]"></i>
-                    <i data-lucide="star" class="w-5 h-5 fill-[#D4AF37] text-[#D4AF37]"></i>
-                </div>
-                <p class="text-gray-300 mb-6 leading-relaxed">
-                    "Najlepszy salon w Radomiu! Pani Ania to czarodziejka - zawsze wychodzę zachwycona.
-                    Koloryzacja perfekcyjna, strzyżenie idealne. Polecam w 100%!"
-                </p>
-                <div class="flex items-center gap-3">
-                    <div class="w-12 h-12 rounded-full bg-[#D4AF37]/20 flex items-center justify-center font-bold text-[#D4AF37]">
-                        MK
-                    </div>
-                    <div>
-                        <div class="font-semibold">Magdalena K.</div>
-                        <div class="text-gray-400 text-sm">Klientka od 3 lat</div>
-                    </div>
-                </div>
+                <div class="flex items-center gap-1 mb-4"><i data-lucide="star" class="w-5 h-5 fill-[#D4AF37] text-[#D4AF37]"></i><i data-lucide="star" class="w-5 h-5 fill-[#D4AF37] text-[#D4AF37]"></i><i data-lucide="star" class="w-5 h-5 fill-[#D4AF37] text-[#D4AF37]"></i><i data-lucide="star" class="w-5 h-5 fill-[#D4AF37] text-[#D4AF37]"></i><i data-lucide="star" class="w-5 h-5 fill-[#D4AF37] text-[#D4AF37]"></i></div>
+                <p class="text-gray-300 mb-6 leading-relaxed">"Najlepszy salon w Radomiu! Pani Ania to czarodziejka - zawsze wychodzę zachwycona. Koloryzacja perfekcyjna, strzyżenie idealne. Polecam w 100%!"</p>
+                <div class="flex items-center gap-3"><div class="w-12 h-12 rounded-full bg-[#D4AF37]/20 flex items-center justify-center font-bold text-[#D4AF37]">MK</div><div><div class="font-semibold">Magdalena K.</div><div class="text-gray-400 text-sm">Klientka od 3 lat</div></div></div>
             </div>
-
             <div class="glass-card p-8 rounded-2xl animate-on-scroll">
-                <div class="flex items-center gap-1 mb-4">
-                    <i data-lucide="star" class="w-5 h-5 fill-[#D4AF37] text-[#D4AF37]"></i>
-                    <i data-lucide="star" class="w-5 h-5 fill-[#D4AF37] text-[#D4AF37]"></i>
-                    <i data-lucide="star" class="w-5 h-5 fill-[#D4AF37] text-[#D4AF37]"></i>
-                    <i data-lucide="star" class="w-5 h-5 fill-[#D4AF37] text-[#D4AF37]"></i>
-                    <i data-lucide="star" class="w-5 h-5 fill-[#D4AF37] text-[#D4AF37]"></i>
-                </div>
-                <p class="text-gray-300 mb-6 leading-relaxed">
-                    "Profesjonalizm na najwyższym poziomie. Panowie wiedzą co robią - strzyżenie i broda
-                    zawsze dopracowane w każdym calu. Atmosfera super, kawa też!"
-                </p>
-                <div class="flex items-center gap-3">
-                    <div class="w-12 h-12 rounded-full bg-[#D4AF37]/20 flex items-center justify-center font-bold text-[#D4AF37]">
-                        TN
-                    </div>
-                    <div>
-                        <div class="font-semibold">Tomasz N.</div>
-                        <div class="text-gray-400 text-sm">Stały klient</div>
-                    </div>
-                </div>
+                <div class="flex items-center gap-1 mb-4"><i data-lucide="star" class="w-5 h-5 fill-[#D4AF37] text-[#D4AF37]"></i><i data-lucide="star" class="w-5 h-5 fill-[#D4AF37] text-[#D4AF37]"></i><i data-lucide="star" class="w-5 h-5 fill-[#D4AF37] text-[#D4AF37]"></i><i data-lucide="star" class="w-5 h-5 fill-[#D4AF37] text-[#D4AF37]"></i><i data-lucide="star" class="w-5 h-5 fill-[#D4AF37] text-[#D4AF37]"></i></div>
+                <p class="text-gray-300 mb-6 leading-relaxed">"Profesjonalizm na najwyższym poziomie. Panowie wiedzą co robią - strzyżenie i broda zawsze dopracowane w każdym calu. Atmosfera super, kawa też!"</p>
+                <div class="flex items-center gap-3"><div class="w-12 h-12 rounded-full bg-[#D4AF37]/20 flex items-center justify-center font-bold text-[#D4AF37]">TN</div><div><div class="font-semibold">Tomasz N.</div><div class="text-gray-400 text-sm">Stały klient</div></div></div>
             </div>
-
             <div class="glass-card p-8 rounded-2xl animate-on-scroll">
-                <div class="flex items-center gap-1 mb-4">
-                    <i data-lucide="star" class="w-5 h-5 fill-[#D4AF37] text-[#D4AF37]"></i>
-                    <i data-lucide="star" class="w-5 h-5 fill-[#D4AF37] text-[#D4AF37]"></i>
-                    <i data-lucide="star" class="w-5 h-5 fill-[#D4AF37] text-[#D4AF37]"></i>
-                    <i data-lucide="star" class="w-5 h-5 fill-[#D4AF37] text-[#D4AF37]"></i>
-                    <i data-lucide="star" class="w-5 h-5 fill-[#D4AF37] text-[#D4AF37]"></i>
-                </div>
-                <p class="text-gray-300 mb-6 leading-relaxed">
-                    "Robiłam upięcie ślubne i byłam zachwycona! Fryzura trzymała się całą noc,
-                    a wszyscy komplementowali. Dziękuję za przepiękny dzień!"
-                </p>
-                <div class="flex items-center gap-3">
-                    <div class="w-12 h-12 rounded-full bg-[#D4AF37]/20 flex items-center justify-center font-bold text-[#D4AF37]">
-                        AJ
-                    </div>
-                    <div>
-                        <div class="font-semibold">Agnieszka J.</div>
-                        <div class="text-gray-400 text-sm">Panna Młoda 2024</div>
-                    </div>
-                </div>
+                <div class="flex items-center gap-1 mb-4"><i data-lucide="star" class="w-5 h-5 fill-[#D4AF37] text-[#D4AF37]"></i><i data-lucide="star" class="w-5 h-5 fill-[#D4AF37] text-[#D4AF37]"></i><i data-lucide="star" class="w-5 h-5 fill-[#D4AF37] text-[#D4AF37]"></i><i data-lucide="star" class="w-5 h-5 fill-[#D4AF37] text-[#D4AF37]"></i><i data-lucide="star" class="w-5 h-5 fill-[#D4AF37] text-[#D4AF37]"></i></div>
+                <p class="text-gray-300 mb-6 leading-relaxed">"Robiłam upięcie ślubne i byłam zachwycona! Fryzura trzymała się całą noc, a wszyscy komplementowali. Dziękuję za przepiękny dzień!"</p>
+                <div class="flex items-center gap-3"><div class="w-12 h-12 rounded-full bg-[#D4AF37]/20 flex items-center justify-center font-bold text-[#D4AF37]">AJ</div><div><div class="font-semibold">Agnieszka J.</div><div class="text-gray-400 text-sm">Panna Młoda 2024</div></div></div>
             </div>
         </div>
     </div>
@@ -622,5 +293,12 @@
         <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-start">
             <div class="animate-on-scroll">
                 <span class="text-[#D4AF37] font-semibold text-sm uppercase tracking-wider">Rezerwacja</span>
-                <h2 class="text-4xl lg:text-6xl font-bold mt-4 mb-6">
-                    Umów wizytę <span class="gradient-gold">Online</span>
+                <h2 class="text-4xl lg:text-6xl font-bold mt-4 mb-6">Umów wizytę <span class="gradient-gold">Online</span></h2>
+                <p class="text-gray-300 text-lg mb-8 leading-relaxed">Wybierz dogodny termin i usługę. Oddzwonimy w ciągu 15 minut, aby potwierdzić rezerwację. Możesz też zadzwonić do nas bezpośrednio.</p>
+                <div class="space-y-6">
+                    <div class="flex gap-4"><div class="flex-shrink-0 w-12 h-12 rounded-full bg-[#D4AF37]/10 flex items-center justify-center"><i data-lucide="phone" class="w-6 h-6 text-[#D4AF37]"></i></div><div><h4 class="font-semibold mb-1">Zadzwoń do nas</h4><a href="tel:+48481234567" class="text-gray-300 hover:text-[#D4AF37] transition-colors">+48 481 234 567</a></div></div>
+                    <div class="flex gap-4"><div class="flex-shrink-0 w-12 h-12 rounded-full bg-[#D4AF37]/10 flex items-center justify-center"><i data-lucide="mail" class="w-6 h-6 text-[#D4AF37]"></i></div><div><h4 class="font-semibold mb-1">Napisz email</h4><a href="mailto:kontakt@studiostyl-radom.pl" class="text-gray-300 hover:text-[#D4AF37] transition-colors">kontakt@studiostyl-radom.pl</a></div></div>
+                    <div class="flex gap-4"><div class="flex-shrink-0 w-12 h-12 rounded-full bg-[#D4AF37]/10 flex items-center justify-center"><i data-lucide="instagram" class="w-6 h-6 text-[#D4AF37]"></i></div><div><h4 class="font-semibold mb-1">Social Media</h4><div class="flex gap-3 mt-2"><a href="#" class="text-gray-300 hover:text-[#D4AF37] transition-colors"><i data-lucide="instagram" class="w-5 h-5"></i></a><a href="#" class="text-gray-300 hover:text-[#D4AF37] transition-colors"><i data-lucide="facebook" class="w-5 h-5"></i></a><a href="#" class="text-gray-300 hover:text-[#D4AF37] transition-colors"><i data-lucide="tiktok" class="w-5 h-5"></i></a></div></div></div>
+                </div>
+            </div>
+            <div
