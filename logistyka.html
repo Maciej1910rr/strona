@@ -11,7 +11,7 @@
     <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
     <style>
         body { font-family: 'Outfit', sans-serif; }
-     .animated-gradient {
+    .animated-gradient {
             background: linear-gradient(-45deg, #0066FF, #0052CC, #FF6B00, #FF8533);
             background-size: 400% 400%;
             animation: gradient 15s ease infinite;
@@ -21,12 +21,12 @@
             50% { background-position: 100% 50%; }
             100% { background-position: 0% 50%; }
         }
-     .fade-in {
+    .fade-in {
             opacity: 0;
             transform: translateY(30px);
             transition: opacity 0.6s ease-out, transform 0.6s ease-out;
         }
-     .fade-in.visible { opacity: 1; transform: translateY(0); }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
     </style>
 </head>
 <body class="bg-[#0A0A0F] text-gray-100 antialiased">
@@ -321,14 +321,59 @@
 
         const SHEET_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQ621Ph8EhjN_UGj6esrRbI4yRwWNwxbxoJ4nMZVv0r4T6DIK54DB7bI5cxlazjlxfOcCLO_5IMmh1J/pub?output=csv';
 
+        function parseCSV(text) {
+            const rows = [];
+            let row = [];
+            let cell = '';
+            let inQuotes = false;
+            for (let i = 0; i < text.length; i++) {
+                const char = text[i];
+                const next = text[i + 1];
+                if (char === '"' && inQuotes && next === '"') {
+                    cell += '"';
+                    i++;
+                } else if (char === '"') {
+                    inQuotes =!inQuotes;
+                } else if (char === ',' &&!inQuotes) {
+                    row.push(cell);
+                    cell = '';
+                } else if (char === '\n' &&!inQuotes) {
+                    row.push(cell);
+                    rows.push(row);
+                    row = [];
+                    cell = '';
+                } else if (char === '\r') {
+                    continue;
+                } else {
+                    cell += char;
+                }
+            }
+            if (cell || row.length) {
+                row.push(cell);
+                rows.push(row);
+            }
+            return rows;
+        }
+
         async function ladujZlecenia() {
             const kontener = document.getElementById('zlecenia-lista');
             try {
                 const response = await fetch(SHEET_URL);
                 const csvText = await response.text();
-                const wiersze = csvText.split('\n').map(w => w.split(','));
-                const naglowki = wiersze[0];
-                const dane = wiersze.slice(1).filter(w => w[0] && w[8].trim() === 'aktywne');
+                const wiersze = parseCSV(csvText);
+                if (wiersze.length < 2) throw new Error('Brak danych');
+
+                const naglowki = wiersze[0].map(h => h.trim().toLowerCase());
+                const idx = {
+                    skad: naglowki.indexOf('skad'),
+                    dokad: naglowki.indexOf('dokad'),
+                    kiedy: naglowki.indexOf('kiedy'),
+                    naczepa: naglowki.indexOf('naczepa'),
+                    id: naglowki.indexOf('id'),
+                    status: naglowki.indexOf('status')
+                };
+
+                const dane = wiersze.slice(1).filter(w => w[idx.skad] && w[idx.status]?.trim() === 'aktywne');
 
                 if (dane.length === 0) {
                     kontener.innerHTML = '<div class="bg-white/5 border border-white/10 rounded-2xl p-8 text-center text-gray-500">Brak aktywnych zleceń. Wróć później.</div>';
@@ -336,7 +381,11 @@
                 }
 
                 kontener.innerHTML = dane.map(z => {
-                    const [skad, dokad, kiedy, naczepa, telefon, email, id] = z;
+                    const skad = z[idx.skad] || '';
+                    const dokad = z[idx.dokad] || '';
+                    const kiedy = z[idx.kiedy] || '';
+                    const naczepa = z[idx.naczepa] || '';
+                    const id = z[idx.id] || '';
                     return `
                     <div class="bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-6 hover:bg-white/10 hover:border-[#0066FF]/50 transition-all duration-300">
                         <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
@@ -372,7 +421,7 @@
                 `}).join('');
                 lucide.createIcons();
             } catch (err) {
-                kontener.innerHTML = '<div class="bg-red-500/10 border border-red-500/30 rounded-2xl p-6 text-center text-red-400">Błąd ładowania zleceń. Spróbuj odświeżyć.</div>';
+                kontener.innerHTML = '<div class="bg-red-500/10 border border-red-500/30 rounded-2xl p-6 text-center text-red-400">Błąd ładowania zleceń. Sprawdź czy arkusz jest opublikowany.</div>';
                 console.error(err);
             }
         }
