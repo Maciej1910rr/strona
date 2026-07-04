@@ -1,17 +1,15 @@
 <!DOCTYPE html>
-<html lang="pl" class="scroll-smooth">
+<html lang="pl">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>BackhaulPL - Giełda powrotów</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
     <style>
         body { font-family: 'Outfit', sans-serif; }
-      .animated-gradient {
+       .animated-gradient {
             background: linear-gradient(-45deg, #0066FF, #0052CC, #FF6B00, #FF8533);
             background-size: 400% 400%;
             animation: gradient 15s ease infinite;
@@ -21,157 +19,69 @@
             50% { background-position: 100% 50%; }
             100% { background-position: 0% 50%; }
         }
-      .fade-in {
-            opacity: 0;
-            transform: translateY(30px);
-            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
-        }
-      .fade-in.visible { opacity: 1; transform: translateY(0); }
     </style>
 </head>
 <body class="bg-[#0A0A0F] text-gray-100 antialiased">
-
     <nav class="sticky top-0 z-50 bg-[#0A0A0F]/80 backdrop-blur-xl border-b border-white/10">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between items-center h-16">
                 <div class="flex items-center gap-2">
                     <i data-lucide="truck" class="w-7 h-7 text-[#0066FF]"></i>
-                    <span class="text-xl font-bold bg-gradient-to-r from-[#0066FF] to-[#FF6B00] bg-clip-text text-transparent">
-                        BackhaulPL
-                    </span>
+                    <span class="text-xl font-bold bg-gradient-to-r from-[#0066FF] to-[#FF6B00] bg-clip-text text-transparent">BackhaulPL</span>
                 </div>
-                <div class="hidden md:flex items-center gap-8">
-                    <a href="#zlecenia" class="text-gray-300 hover:text-white transition">Giełda zleceń</a>
-                    <a href="#jak-to-dziala" class="text-gray-300 hover:text-white transition">Jak to działa</a>
-                    <a href="#faq" class="text-gray-300 hover:text-white transition">FAQ</a>
-                </div>
-                <a href="https://wa.me/48576348632" target="_blank"
-                   class="hidden sm:flex items-center gap-2 bg-gradient-to-r from-[#0066FF] to-[#FF6B00] px-5 py-2.5 rounded-2xl font-semibold hover:shadow-xl hover:shadow-[#0066FF]/30 hover:scale-105 transition-all duration-300">
+                <a href="https://wa.me/48576348632" target="_blank" class="flex items-center gap-2 bg-gradient-to-r from-[#0066FF] to-[#FF6B00] px-5 py-2.5 rounded-2xl font-semibold">
                     <i data-lucide="message-circle" class="w-4 h-4"></i>
                     WhatsApp
                 </a>
-                <button id="mobile-menu-btn" class="md:hidden">
-                    <i data-lucide="menu" class="w-6 h-6"></i>
-                </button>
-            </div>
-        </div>
-        <div id="mobile-menu" class="hidden md:hidden bg-[#0A0A0F] border-t border-white/10">
-            <div class="px-4 py-4 space-y-3">
-                <a href="#zlecenia" class="block text-gray-300 hover:text-white">Giełda zleceń</a>
-                <a href="#jak-to-dziala" class="block text-gray-300 hover:text-white">Jak to działa</a>
-                <a href="#faq" class="block text-gray-300 hover:text-white">FAQ</a>
             </div>
         </div>
     </nav>
 
     <section class="relative overflow-hidden pt-20 pb-16 px-4">
         <div class="absolute inset-0 animated-gradient opacity-20"></div>
-        <div class="absolute inset-0 bg-gradient-to-b from-transparent via-[#0A0A0F]/50 to-[#0A0A0F]"></div>
         <div class="relative max-w-7xl mx-auto text-center">
-            <h1 class="text-5xl md:text-7xl font-extrabold mb-6 leading-tight">
-                Giełda pustych powrotów 🚛
-            </h1>
-            <p class="text-xl md:text-2xl text-gray-300 mb-10 max-w-3xl mx-auto">
-                Przeglądaj dostępne trasy. <span class="font-bold text-white">Odblokuj kontakt za 10% zadatku.</span>
-            </p>
-            <a href="#zlecenia"
-               class="inline-flex items-center gap-3 bg-gradient-to-r from-[#0066FF] to-[#FF6B00] px-8 py-4 rounded-2xl text-lg font-bold hover:shadow-2xl hover:shadow-[#0066FF]/40 hover:scale-105 transition-all duration-300">
-                <i data-lucide="list" class="w-5 h-5"></i>
-                Zobacz dostępne powroty
-            </a>
+            <h1 class="text-5xl md:text-7xl font-extrabold mb-6 leading-tight">Giełda pustych powrotów 🚛</h1>
+            <p class="text-xl md:text-2xl text-gray-300 mb-10 max-w-3xl mx-auto">Przeglądaj dostępne trasy. <span class="font-bold text-white">Odblokuj kontakt za 10% zadatku.</span></p>
         </div>
     </section>
 
-    <section id="zlecenia" class="py-20 px-4 fade-in">
+    <section id="zlecenia" class="py-20 px-4">
         <div class="max-w-7xl mx-auto">
             <div class="text-center mb-12">
                 <h2 class="text-4xl md:text-5xl font-bold mb-4">Dostępne powroty 📍</h2>
-                <p class="text-xl text-gray-400">Kliknij "Odblokuj" żeby dostać telefon do kierowcy</p>
             </div>
-
             <div id="zlecenia-lista" class="space-y-4">
-                <div class="bg-white/5 border border-white/10 rounded-2xl p-6 text-center text-gray-500">
-                    <i data-lucide="loader" class="w-8 h-8 mx-auto mb-3 animate-spin"></i>
-                    Ładowanie zleceń...
-                </div>
-            </div>
-
-            <div class="mt-12 text-center">
-                <p class="text-gray-400 mb-4">Masz pusty powrót?</p>
-                <a href="#formularz"
-                   class="inline-flex items-center gap-3 bg-white/10 border border-white/20 px-6 py-3 rounded-2xl font-semibold hover:bg-white/20 transition-all duration-300">
-                    <i data-lucide="plus-circle" class="w-5 h-5"></i>
-                    Dodaj swój powrót za darmo
-                </a>
+                <div class="bg-white/5 border border-white/10 rounded-2xl p-6 text-center text-gray-500">Ładowanie zleceń...</div>
             </div>
         </div>
     </section>
 
-    <section id="jak-to-dziala" class="py-20 px-4 bg-white/[0.02] fade-in">
-        <div class="max-w-7xl mx-auto">
-            <h2 class="text-4xl md:text-5xl font-bold text-center mb-4">Jak to działa dla firm? ⚡</h2>
-            <p class="text-xl text-gray-400 text-center mb-16">Masz ładunek? Znajdź kierowcę w 3 krokach</p>
-
-            <div class="grid md:grid-cols-3 gap-12 relative">
-                <div class="hidden md:block absolute top-16 left-0 right-0 h-0.5 bg-gradient-to-r from-[#0066FF] via-[#FF6B00] to-[#0066FF] opacity-30"></div>
-
-                <div class="relative text-center">
-                    <div class="w-16 h-16 bg-gradient-to-br from-[#0066FF] to-[#0052CC] rounded-2xl flex items-center justify-center text-3xl font-bold mx-auto mb-6 shadow-xl shadow-[#0066FF]/30">1</div>
-                    <h3 class="text-2xl font-bold mb-3">Przeglądasz powroty</h3>
-                    <p class="text-gray-400">Widzisz trasę i datę. Dane kierowcy są ukryte.</p>
-                </div>
-
-                <div class="relative text-center">
-                    <div class="w-16 h-16 bg-gradient-to-br from-[#FF6B00] to-[#FF8533] rounded-2xl flex items-center justify-center text-3xl font-bold mx-auto mb-6 shadow-xl shadow-[#FF6B00]/30">2</div>
-                    <h3 class="text-2xl font-bold mb-3">Wpłacasz 10% zadatku</h3>
-                    <p class="text-gray-400">BLIK na 576 348 632. To moja prowizja za znalezienie kierowcy.</p>
-                </div>
-
-                <div class="relative text-center">
-                    <div class="w-16 h-16 bg-gradient-to-br from-[#0066FF] to-[#FF6B00] rounded-2xl flex items-center justify-center text-3xl font-bold mx-auto mb-6 shadow-xl shadow-[#0066FF]/30">3</div>
-                    <h3 class="text-2xl font-bold mb-3">Dostajesz kontakt</h3>
-                    <p class="text-gray-400">Od razu SMS z telefonem do kierowcy. Dogadujecie szczegóły i cenę bezpośrednio.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section id="formularz" class="py-20 px-4 fade-in">
+    <section id="formularz" class="py-20 px-4">
         <div class="max-w-3xl mx-auto">
             <div class="text-center mb-12">
                 <h2 class="text-4xl md:text-5xl font-bold mb-4">Dodaj swój powrót 🚀</h2>
-                <p class="text-xl text-gray-400">Za darmo. Pokażemy tylko miasto - reszta po zadatku od klienta</p>
             </div>
-
-            <form action="https://formspree.io/f/xjgdqevn" method="POST"
-                  class="bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-8 md:p-10 shadow-xl space-y-6">
-
+            <form action="https://formspree.io/f/xjgdqevn" method="POST" class="bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-8 md:p-10 shadow-xl space-y-6">
                 <input type="hidden" name="_subject" value="🚛 NOWY POWRÓT NA GIEŁDĘ!">
                 <input type="hidden" name="_next" value="https://maciej1910r.github.io/strona/logistyka.html">
-
                 <div class="grid md:grid-cols-2 gap-6">
                     <div>
                         <label class="block text-sm font-semibold mb-2">Skąd wracasz? *</label>
-                        <input type="text" name="skad" required placeholder="np. Warszawa"
-                               class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 focus:outline-none focus:border-[#0066FF] focus:ring-2 focus:ring-[#0066FF]/20 transition">
+                        <input type="text" name="skad" required placeholder="np. Warszawa" class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3">
                     </div>
                     <div>
                         <label class="block text-sm font-semibold mb-2">Dokąd wracasz? *</label>
-                        <input type="text" name="dokad" required placeholder="np. Gdańsk"
-                               class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 focus:outline-none focus:border-[#0066FF] focus:ring-2 focus:ring-[#0066FF]/20 transition">
+                        <input type="text" name="dokad" required placeholder="np. Gdańsk" class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3">
                     </div>
                 </div>
-
                 <div class="grid md:grid-cols-2 gap-6">
                     <div>
                         <label class="block text-sm font-semibold mb-2">Kiedy? *</label>
-                        <input type="date" name="kiedy" required
-                               class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 focus:outline-none focus:border-[#0066FF] focus:ring-2 focus:ring-[#0066FF]/20 transition">
+                        <input type="date" name="kiedy" required class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3">
                     </div>
                     <div>
                         <label class="block text-sm font-semibold mb-2">Typ naczepy *</label>
-                        <select name="naczepa" required
-                                class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 focus:outline-none focus:border-[#0066FF] focus:ring-2 focus:ring-[#0066FF]/20 transition">
+                        <select name="naczepa" required class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3">
                             <option value="" class="bg-[#0A0A0F]">Wybierz...</option>
                             <option value="Plandeka" class="bg-[#0A0A0F]">Plandeka</option>
                             <option value="Chłodnia" class="bg-[#0A0A0F]">Chłodnia</option>
@@ -180,178 +90,44 @@
                         </select>
                     </div>
                 </div>
-
                 <div class="grid md:grid-cols-2 gap-6">
                     <div>
                         <label class="block text-sm font-semibold mb-2">Twój telefon *</label>
-                        <input type="tel" name="telefon" required placeholder="+48 123 456 789"
-                               class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 focus:outline-none focus:border-[#0066FF] focus:ring-2 focus:ring-[#0066FF]/20 transition">
+                        <input type="tel" name="telefon" required placeholder="+48 123 456 789" class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3">
                     </div>
                     <div>
                         <label class="block text-sm font-semibold mb-2">Email</label>
-                        <input type="email" name="email" placeholder="twoj@email.pl"
-                               class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 focus:outline-none focus:border-[#0066FF] focus:ring-2 focus:ring-[#0066FF]/20 transition">
+                        <input type="email" name="email" placeholder="twoj@email.pl" class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3">
                     </div>
                 </div>
-
-                <div class="bg-green-500/10 border border-green-500/30 rounded-xl p-4 text-sm">
-                    <p class="font-semibold text-green-400 mb-1">✅ Jak to działa:</p>
-                    <p class="text-gray-300">Na stronie pokażemy tylko: MIASTO → MIASTO + DATA. Twój telefon dostanie tylko klient który wpłaci 10% zadatku. Nie wydymają Cię.</p>
-                </div>
-
-                <button type="submit"
-                        class="w-full bg-gradient-to-r from-[#0066FF] to-[#FF6B00] py-4 rounded-2xl text-lg font-bold hover:shadow-2xl hover:shadow-[#0066FF]/40 hover:scale-[1.02] transition-all duration-300 flex items-center justify-center gap-3">
-                    <i data-lucide="send" class="w-5 h-5"></i>
-                    Dodaj powrót na giełdę
-                </button>
+                <button type="submit" class="w-full bg-gradient-to-r from-[#0066FF] to-[#FF6B00] py-4 rounded-2xl text-lg font-bold">Dodaj powrót na giełdę</button>
             </form>
         </div>
     </section>
 
-    <section id="faq" class="py-20 px-4 bg-white/[0.02] fade-in">
-        <div class="max-w-3xl mx-auto">
-            <h2 class="text-4xl md:text-5xl font-bold text-center mb-16">Masz pytania? 🤔</h2>
-            <div class="space-y-4">
-                <div class="bg-white/5 border border-white/10 rounded-2xl overflow-hidden">
-                    <button class="faq-toggle w-full flex justify-between items-center p-6 text-left hover:bg-white/5 transition">
-                        <span class="text-lg font-semibold">Jestem firmą. Jak odblokować kontakt?</span>
-                        <i data-lucide="chevron-down" class="w-5 h-5 transition-transform"></i>
-                    </button>
-                    <div class="faq-content hidden px-6 pb-6 text-gray-400">
-                        Klikasz "Odblokuj za 10%" przy trasie. Wpłacasz BLIKiem na 576 348 632 kwotę 10% od szacowanej wartości zlecenia. Ja Ci od razu SMS-em wysyłam telefon do kierowcy. Dogadujecie się bezpośrednio.
-                    </div>
-                </div>
-
-                <div class="bg-white/5 border border-white/10 rounded-2xl overflow-hidden">
-                    <button class="faq-toggle w-full flex justify-between items-center p-6 text-left hover:bg-white/5 transition">
-                        <span class="text-lg font-semibold">Jestem kierowcą. Czy ktoś zobaczy mój telefon?</span>
-                        <i data-lucide="chevron-down" class="w-5 h-5 transition-transform"></i>
-                    </button>
-                    <div class="faq-content hidden px-6 pb-6 text-gray-400">
-                        Nie. Publicznie widać tylko trasę i datę. Twój telefon dostaje tylko firma która wpłaciła zadatek. Zero spamu, zero ściemy.
-                    </div>
-                </div>
-
-                <div class="bg-white/5 border border-white/10 rounded-2xl overflow-hidden">
-                    <button class="faq-toggle w-full flex justify-between items-center p-6 text-left hover:bg-white/5 transition">
-                        <span class="text-lg font-semibold">Co jak klient nie zapłaci mi reszty?</span>
-                        <i data-lucide="chevron-down" class="w-5 h-5 transition-transform"></i>
-                    </button>
-                    <div class="faq-content hidden px-6 pb-6 text-gray-400">
-                        Ja biorę tylko 10% zadatku za kontakt. Resztę rozliczasz bezpośrednio z klientem na fakturę/gotówkę przed załadunkiem. Ja nie pośredniczę w płatności końcowej. Daję Ci lead, Ty zarabiasz.
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
     <footer class="bg-[#060608] border-t border-white/10 py-12 px-4">
-        <div class="max-w-7xl mx-auto">
-            <div class="grid md:grid-cols-3 gap-8 mb-8">
-                <div>
-                    <div class="flex items-center gap-2 mb-4">
-                        <i data-lucide="truck" class="w-7 h-7 text-[#0066FF]"></i>
-                        <span class="text-xl font-bold bg-gradient-to-r from-[#0066FF] to-[#FF6B00] bg-clip-text text-transparent">
-                            BackhaulPL
-                        </span>
-                    </div>
-                    <p class="text-gray-400">Giełda pustych powrotów. Uczciwie, szybko, bez pośredników.</p>
-                </div>
-                <div>
-                    <h4 class="font-bold mb-4">Kontakt</h4>
-                    <ul class="space-y-3 text-gray-400">
-                        <li class="flex items-center gap-2">
-                            <i data-lucide="phone" class="w-4 h-4 text-[#0066FF]"></i>
-                            <a href="tel:+48576348632" class="hover:text-white transition">+48 576 348 632</a>
-                        </li>
-                        <li class="flex items-center gap-2">
-                            <i data-lucide="mail" class="w-4 h-4 text-[#FF6B00]"></i>
-                            <a href="mailto:maciej1910rr@proton.me" class="hover:text-white transition">maciej1910rr@proton.me</a>
-                        </li>
-                    </ul>
-                </div>
-                <div>
-                    <h4 class="font-bold mb-4">Płatności BLIK</h4>
-                    <p class="text-gray-400 text-2xl font-bold text-[#0066FF]">576 348 632</p>
-                    <p class="text-sm text-gray-500 mt-2">10% zadatku za odblokowanie kontaktu</p>
-                </div>
-            </div>
-            <div class="border-t border-white/10 pt-8 text-center text-gray-500">
-                <p>&copy; 2026 BackhaulPL. Wszystkie prawa zastrzeżone.</p>
-            </div>
+        <div class="max-w-7xl mx-auto text-center">
+            <p class="text-gray-400">BLIK: <span class="text-2xl font-bold text-[#0066FF]">576 348 632</span></p>
+            <p class="text-gray-500 mt-4">&copy; 2026 BackhaulPL</p>
         </div>
     </footer>
 
-    <a href="tel:+48576348632"
-       class="fixed bottom-6 right-6 md:hidden z-50 bg-gradient-to-r from-[#0066FF] to-[#FF6B00] w-14 h-14 rounded-full flex items-center justify-center shadow-2xl shadow-[#0066FF]/50 hover:scale-110 transition-transform duration-300">
-        <i data-lucide="phone" class="w-6 h-6"></i>
-    </a>
-
     <script>
         lucide.createIcons();
-
-        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
-        const mobileMenu = document.getElementById('mobile-menu');
-        mobileMenuBtn.addEventListener('click', () => { mobileMenu.classList.toggle('hidden'); });
-        document.querySelectorAll('#mobile-menu a').forEach(link => {
-            link.addEventListener('click', () => { mobileMenu.classList.add('hidden'); });
-        });
-
-        document.querySelectorAll('.faq-toggle').forEach(button => {
-            button.addEventListener('click', () => {
-                const content = button.nextElementSibling;
-                const icon = button.querySelector('[data-lucide="chevron-down"]');
-                content.classList.toggle('hidden');
-                icon.style.transform = content.classList.contains('hidden')? 'rotate(0deg)' : 'rotate(180deg)';
-            });
-        });
-
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
-        }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
-        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
-
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                const target = document.querySelector(this.getAttribute('href'));
-                if (target) window.scrollTo({ top: target.offsetTop - 80, behavior: 'smooth' });
-            });
-        });
-
         const SHEET_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQ621Ph8EhjN_UGj6esrRbI4yRwWNwxbxoJ4nMZVv0r4T6DIK54DB7bI5cxlazjlxfOcCLO_5IMmh1J/pub?output=csv';
 
         function parseCSV(text) {
             const rows = [];
-            let row = [];
-            let cell = '';
-            let inQuotes = false;
+            let row = [], cell = '', inQuotes = false;
             for (let i = 0; i < text.length; i++) {
-                const char = text[i];
-                const next = text[i + 1];
-                if (char === '"' && inQuotes && next === '"') {
-                    cell += '"';
-                    i++;
-                } else if (char === '"') {
-                    inQuotes =!inQuotes;
-                } else if (char === ',' &&!inQuotes) {
-                    row.push(cell);
-                    cell = '';
-                } else if (char === '\n' &&!inQuotes) {
-                    row.push(cell);
-                    rows.push(row);
-                    row = [];
-                    cell = '';
-                } else if (char === '\r') {
-                    continue;
-                } else {
-                    cell += char;
-                }
+                const char = text[i], next = text[i + 1];
+                if (char === '"' && inQuotes && next === '"') { cell += '"'; i++; }
+                else if (char === '"') { inQuotes =!inQuotes; }
+                else if (char === ',' &&!inQuotes) { row.push(cell); cell = ''; }
+                else if (char === '\n' &&!inQuotes) { row.push(cell); rows.push(row); row = []; cell = ''; }
+                else if (char!== '\r') { cell += char; }
             }
-            if (cell || row.length) {
-                row.push(cell);
-                rows.push(row);
-            }
+            if (cell || row.length) { row.push(cell); rows.push(row); }
             return rows;
         }
 
@@ -361,8 +137,6 @@
                 const response = await fetch(SHEET_URL);
                 const csvText = await response.text();
                 const wiersze = parseCSV(csvText);
-                if (wiersze.length < 2) throw new Error('Brak danych');
-
                 const naglowki = wiersze[0].map(h => h.trim().toLowerCase());
                 const idx = {
                     skad: naglowki.indexOf('skad'),
@@ -372,69 +146,44 @@
                     id: naglowki.indexOf('id'),
                     status: naglowki.indexOf('status')
                 };
-
                 const dane = wiersze.slice(1).filter(w => w[idx.skad] && w[idx.status]?.trim() === 'aktywne');
 
                 if (dane.length === 0) {
-                    kontener.innerHTML = '<div class="bg-white/5 border border-white/10 rounded-2xl p-8 text-center text-gray-500">Brak aktywnych zleceń. Wróć później.</div>';
+                    kontener.innerHTML = '<div class="bg-white/5 border border-white/10 rounded-2xl p-8 text-center text-gray-500">Brak aktywnych zleceń.</div>';
                     return;
                 }
 
                 kontener.innerHTML = dane.map(z => {
-                    const skad = z[idx.skad] || '';
-                    const dokad = z[idx.dokad] || '';
-                    const kiedy = z[idx.kiedy] || '';
-                    const naczepa = z[idx.naczepa] || '';
-                    const id = z[idx.id] || '';
+                    const skad = z[idx.skad] || '', dokad = z[idx.dokad] || '', kiedy = z[idx.kiedy] || '';
+                    const naczepa = z[idx.naczepa] || '', id = z[idx.id] || '';
                     return `
-                    <div class="bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-6 hover:bg-white/10 hover:border-[#0066FF]/50 transition-all duration-300">
+                    <div class="bg-white/5 border border-white/10 rounded-2xl p-6">
                         <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
                             <div class="flex-1">
-                                <div class="flex items-center gap-3 mb-2">
-                                    <i data-lucide="map-pin" class="w-5 h-5 text-[#0066FF]"></i>
-                                    <span class="text-xl font-bold">${skad} → ${dokad}</span>
-                                </div>
-                                <div class="flex flex-wrap gap-4 text-sm text-gray-400">
-                                    <span class="flex items-center gap-1">
-                                        <i data-lucide="calendar" class="w-4 h-4"></i>
-                                        ${kiedy}
-                                    </span>
-                                    <span class="flex items-center gap-1">
-                                        <i data-lucide="truck" class="w-4 h-4"></i>
-                                        ${naczepa}
-                                    </span>
-                                </div>
+                                <div class="text-xl font-bold mb-2">${skad} → ${dokad}</div>
+                                <div class="text-sm text-gray-400">${kiedy} | ${naczepa}</div>
                             </div>
-                            <div class="flex flex-col gap-2">
-                                <div class="text-center mb-2">
-                                    <div class="text-sm text-gray-500">Dane kontaktowe</div>
-                                    <div class="text-2xl font-bold text-gray-600 blur-sm select-none">+48 XXX XXX XXX</div>
-                                </div>
-                                <button onclick="odblokuj('${id}', '${skad}', '${dokad}')"
-                                        class="bg-gradient-to-r from-[#0066FF] to-[#FF6B00] px-6 py-3 rounded-xl font-bold hover:shadow-xl hover:shadow-[#0066FF]/30 hover:scale-105 transition-all duration-300 flex items-center justify-center gap-2">
-                                    <i data-lucide="unlock" class="w-5 h-5"></i>
+                            <div class="text-center">
+                                <div class="text-sm text-gray-500 mb-2">Dane kontaktowe</div>
+                                <div class="text-2xl font-bold text-gray-600 blur-sm select-none mb-3">+48 XXX XXX XXX</div>
+                                <button onclick="odblokuj('${id}', '${skad}', '${dokad}')" class="bg-gradient-to-r from-[#0066FF] to-[#FF6B00] px-6 py-3 rounded-xl font-bold">
                                     Odblokuj za 10%
                                 </button>
                             </div>
                         </div>
-                    </div>
-                `}).join('');
-                lucide.createIcons();
+                    </div>`;
+                }).join('');
             } catch (err) {
-                kontener.innerHTML = '<div class="bg-red-500/10 border border-red-500/30 rounded-2xl p-6 text-center text-red-400">Błąd ładowania zleceń. Sprawdź czy arkusz jest opublikowany.</div>';
-                console.error(err);
+                kontener.innerHTML = '<div class="bg-red-500/10 border border-red-500/30 rounded-2xl p-6 text-center text-red-400">Błąd ładowania zleceń.</div>';
             }
         }
 
         function odblokuj(id, skad, dokad) {
-            const wiadomosc = `Cześć! Chcę odblokować kontakt do kierowcy: ${skad} → ${dokad}. Wpłacam 10% BLIK na 576348632. ID zlecenia: ${id}`;
-            const url = `https://wa.me/48576348632?text=${encodeURIComponent(wiadomosc)}`;
-            window.open(url, '_blank');
+            const wiadomosc = `Cześć! Chcę odblokować kontakt: ${skad} → ${dokad}. ID: ${id}`;
+            window.open(`https://wa.me/48576348632?text=${encodeURIComponent(wiadomosc)}`, '_blank');
         }
 
         ladujZlecenia();
-        setInterval(ladujZlecenia, 30000);
     </script>
-
 </body>
 </html>
