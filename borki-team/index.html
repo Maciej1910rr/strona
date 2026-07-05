@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>BORKI TEAM | Suplementy & Fight Wear | Radom Borki</title>
-    <meta name="description" content="BORKI TEAM Radom - Sklep stacjonarny + online. Suplementy, odzież sportowa, sprzęt do sportów walki. Analiza Tanita gratis. Os. Borki.">
+    <meta name="description" content="BORKI TEAM Radom - Sklep stacjonarny + online. Suplementy, odzież do walki, sprzęt MMA. Analiza Tanita BC-545N gratis. Os. Borki.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet">
     <style>
@@ -17,9 +17,7 @@
             --white: #F5F5F5;
             --grey: #1A1A1A;
         }
-        * {
-            margin: 0; padding: 0; box-sizing: border-box;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
             background: var(--black);
             color: var(--white);
@@ -30,12 +28,7 @@
             font-family: 'Orbitron', sans-serif;
             text-transform: uppercase;
         }
-        .container {
-            max-width: 1400px;
-            margin: 0 auto;
-            padding: 0 20px;
-        }
-        /* NEON GLOW EFFECT */
+        .container { max-width: 1400px; margin: 0 auto; padding: 0 20px; }
         .neon-text {
             color: var(--green-neon);
             text-shadow: 0 0 5px var(--green-neon), 0 0 10px var(--green-neon), 0 0 20px var(--green-neon), 0 0 40px var(--green-dark);
@@ -61,13 +54,8 @@
             align-items: center;
             padding: 20px 0;
         }
-        .logo {
-            font-size: 36px;
-            font-weight: 900;
-        }
-        .logo span {
-            color: var(--green-neon);
-        }
+        .logo { font-size: 36px; font-weight: 900; }
+        .logo span { color: var(--green-neon); }
         .nav-links a {
             color: var(--white);
             text-decoration: none;
@@ -112,14 +100,8 @@
             background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,255,65,0.03) 2px, rgba(0,255,65,0.03) 4px);
             pointer-events: none;
         }
-        .hero h1 {
-            font-size: 90px;
-            margin-bottom: 20px;
-            line-height: 1;
-        }
-        .hero h1 span {
-            color: var(--green-neon);
-        }
+        .hero h1 { font-size: 90px; margin-bottom: 20px; line-height: 1; }
+        .hero h1 span { color: var(--green-neon); }
         .hero p {
             font-size: 22px;
             margin-bottom: 40px;
@@ -128,11 +110,7 @@
             margin-right: auto;
             font-weight: 600;
         }
-        .hero-buttons {
-            display: flex;
-            gap: 25px;
-            justify-content: center;
-        }
+        .hero-buttons { display: flex; gap: 25px; justify-content: center; flex-wrap: wrap; }
         .btn {
             padding: 18px 35px;
             text-decoration: none;
@@ -158,47 +136,22 @@
             border: 2px solid var(--white);
             color: var(--white);
         }
-        .btn-secondary:hover {
-            background: var(--white);
-            color: var(--black);
-        }
-        /* DUAL SECTION - LOKAL + ONLINE */
-        .dual {
-            background: var(--green-neon);
-            color: var(--black);
-            padding: 60px 0;
-        }
+        .btn-secondary:hover { background: var(--white); color: var(--black); }
+        /* DUAL SECTION */
+        .dual { background: var(--green-neon); color: var(--black); padding: 60px 0; }
         .dual-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 0;
             text-align: center;
         }
-        .dual-item {
-            padding: 40px;
-        }
-        .dual-item:first-child {
-            border-right: 3px solid var(--black);
-        }
-        .dual-item h3 {
-            font-size: 40px;
-            margin-bottom: 15px;
-            color: var(--black);
-        }
-        .dual-item p {
-            font-size: 18px;
-            font-weight: 700;
-        }
+        .dual-item { padding: 40px; }
+        .dual-item:first-child { border-right: 3px solid var(--black); }
+        .dual-item h3 { font-size: 40px; margin-bottom: 15px; color: var(--black); }
+        .dual-item p { font-size: 18px; font-weight: 700; }
         /* KATEGORIE */
-        .categories {
-            padding: 100px 0;
-            background: var(--dark);
-        }
-        .section-title {
-            text-align: center;
-            font-size: 60px;
-            margin-bottom: 70px;
-        }
+        .categories { padding: 100px 0; background: var(--dark); }
+        .section-title { text-align: center; font-size: 60px; margin-bottom: 70px; }
         .cat-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
@@ -236,15 +189,9 @@
             padding: 30px;
             background: linear-gradient(transparent, rgba(1,1,1,0.9));
         }
-        .cat-content h3 {
-            font-size: 32px;
-            color: var(--green-neon);
-        }
+        .cat-content h3 { font-size: 32px; color: var(--green-neon); }
         /* PRODUKTY */
-        .products {
-            padding: 100px 0;
-            background: var(--black);
-        }
+        .products { padding: 100px 0; background: var(--black); }
         .product-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
@@ -270,25 +217,15 @@
             border: 2px solid var(--green-neon);
             box-shadow: 0 0 25px var(--green-glow);
         }
-        .product-card:hover {
-            transform: translateY(-8px);
-        }
+        .product-card:hover { transform: translateY(-8px); }
         .product-card img {
             width: 100%;
             height: 280px;
             object-fit: cover;
             margin-bottom: 20px;
         }
-        .product-card h3 {
-            font-size: 24px;
-            margin-bottom: 10px;
-            color: var(--white);
-        }
-        .product-card p {
-            color: #aaa;
-            margin-bottom: 15px;
-            min-height: 40px;
-        }
+        .product-card h3 { font-size: 24px; margin-bottom: 10px; color: var(--white); }
+        .product-card p { color: #aaa; margin-bottom: 15px; min-height: 40px; }
         .price {
             font-size: 32px;
             color: var(--green-neon);
@@ -313,11 +250,7 @@
             box-shadow: 0 0 20px var(--green-glow);
         }
         /* TANITA */
-        .tanita {
-            padding: 120px 0;
-            background: var(--dark);
-            position: relative;
-        }
+        .tanita { padding: 120px 0; background: var(--dark); position: relative; }
         .tanita-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -327,64 +260,86 @@
         .tanita-img {
             border: 3px solid var(--green-neon);
             box-shadow: 0 0 40px var(--green-glow);
+            width: 100%;
+            border-radius: 10px;
         }
-        .tanita h2 {
-            font-size: 55px;
-            margin-bottom: 25px;
+        .tanita-content h2 { font-size: 55px; margin-bottom: 25px; }
+        .tanita-content p { font-size: 20px; line-height: 1.7; margin-bottom: 20px; }
+        .tanita-badge {
+            display: inline-block;
+            background: var(--green-neon);
+            color: var(--black);
+            padding: 12px 25px;
+            font-weight: 900;
+            font-size: 18px;
+            margin: 20px 0;
+            font-family: 'Orbitron', sans-serif;
         }
-        .tanita ul {
+        .tanita-features { margin-top: 30px; }
+        .tanita-features li {
+            font-size: 18px;
+            margin-bottom: 15px;
             list-style: none;
-            margin: 35px 0;
+            padding-left: 30px;
+            position: relative;
         }
-        .tanita ul li {
-            padding: 12px 0;
+        .tanita-features li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--green-neon);
+            font-weight: 900;
             font-size: 20px;
-            font-weight: 600;
         }
-        .tanita ul li:before {
-            content: "▶";
+        /* LOKAL */
+        .lokal { padding: 120px 0; background: var(--black); text-align: center; }
+        .lokal h2 { font-size: 60px; margin-bottom: 30px; }
+        .lokal p { font-size: 24px; margin-bottom: 15px; }
+        .lokal-address {
+            font-size: 32px;
             color: var(--green-neon);
-            margin-right: 15px;
-        }
-        /* LOKALIZACJA */
-        .location {
-            padding: 100px 0;
-            background: var(--black);
-            text-align: center;
-        }
-        .location-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 40px;
-            margin-top: 60px;
-        }
-        .loc-item {
-            background: var(--grey);
-            padding: 50px 30px;
-            border: 1px solid var(--dark);
-            transition: 0.3s;
-        }
-        .loc-item:hover {
-            border: 1px solid var(--green-neon);
-            box-shadow: 0 0 25px var(--green-glow);
-        }
-        .loc-item h3 {
-            color: var(--green-neon);
-            margin-bottom: 20px;
-            font-size: 28px;
+            font-weight: 700;
+            margin: 30px 0;
         }
         /* FOOTER */
         footer {
-            background: var(--black);
-            padding: 50px 0;
-            text-align: center;
+            background: var(--dark);
+            padding: 60px 0 30px;
             border-top: 2px solid var(--green-neon);
         }
-        /* MOBILE */
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+        .footer-col h4 {
+            color: var(--green-neon);
+            font-size: 22px;
+            margin-bottom: 20px;
+        }
+        .footer-col a, .footer-col p {
+            color: #aaa;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 12px;
+            transition: 0.3s;
+        }
+        .footer-col a:hover { color: var(--green-neon); }
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid var(--grey);
+            color: #666;
+        }
+        /* RESPONSIVE */
         @media (max-width: 992px) {
-            .dual-grid, .cat-grid, .tanita-grid, .location-grid { grid-template-columns: 1fr; }
+            .hero h1 { font-size: 60px; }
+            .cat-grid { grid-template-columns: 1fr; }
+            .tanita-grid { grid-template-columns: 1fr; }
+            .dual-grid { grid-template-columns: 1fr; }
             .dual-item:first-child { border-right: none; border-bottom: 3px solid var(--black); }
-            .hero h1 { font-size: 50px; }
+            .footer-grid { grid-template-columns: 1fr 1fr; }
             .nav-links { display: none; }
         }
     </style>
@@ -396,180 +351,170 @@
             <nav>
                 <div class="logo">BORKI <span>TEAM</span></div>
                 <div class="nav-links">
-                    <a href="#home">START</a>
+                    <a href="#start">START</a>
                     <a href="#sklep">SKLEP</a>
                     <a href="#tanita">TANITA</a>
                     <a href="#lokal">LOKAL</a>
                     <a href="#kontakt">KONTAKT</a>
                 </div>
-                <div class="cart-btn snipcart-checkout">
-                    KOSZYK <span class="snipcart-items-count">0</span>
-                </div>
+                <button class="cart-btn">KOSZYK 0</button>
             </nav>
         </div>
     </header>
 
     <!-- HERO -->
-    <section class="hero" id="home">
+    <section class="hero" id="start">
         <div class="container">
-            <h1>BORKI <span class="neon-text">TEAM</span></h1>
-            <p>PIERWSZY SKLEP STACJONARNY + ONLINE NA OS. BORKI. SUPLEMENTY. FIGHT WEAR. SPRZĘT DO SPORTÓW WALKI. DARMOWA ANALIZA TANITA.</p>
+            <h1>BORKI <span>TEAM</span></h1>
+            <p>SUPLEMENTY PREMIUM | FIGHT WEAR | SPRZĘT MMA | ANALIZA SKŁADU CIAŁA TANITA BC-545N</p>
             <div class="hero-buttons">
                 <a href="#sklep" class="btn btn-primary">WEJDŹ DO SKLEPU</a>
-                <a href="#lokal" class="btn btn-secondary">ZNAJDŹ LOKAL</a>
+                <a href="#tanita" class="btn btn-secondary">ANALIZA TANITA GRATIS</a>
             </div>
         </div>
     </section>
 
-    <!-- DUAL: LOKAL + ONLINE -->
+    <!-- DUAL SECTION -->
     <section class="dual">
         <div class="container">
             <div class="dual-grid">
                 <div class="dual-item">
                     <h3>SKLEP STACJONARNY</h3>
-                    <p>OS. BORKI, RADOM<br>500M OD CUBE FITNESS<br>ANALIZA TANITA GRATIS NA MIEJSCU</p>
+                    <p>Radom, Osiedle Borki. Przyjdź, dotknij, przymierz. Pełne doradztwo.</p>
                 </div>
                 <div class="dual-item">
                     <h3>SKLEP ONLINE 24/7</h3>
-                    <p>WYSYŁKA W 24H CAŁA POLSKA<br>ODBIÓR OSOBISTY 0 ZŁ<br>ATLETA TEGO NIE MA</p>
+                    <p>Wysyłka w 24h. Płatność BLIK, karta, pobranie. Cała Polska.</p>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- KATEGORIE -->
-    <section class="categories">
+    <section class="categories" id="sklep">
         <div class="container">
-            <h2 class="section-title">WYBIERZ <span class="neon-text">KATEGORIĘ</span></h2>
+            <h2 class="section-title neon-text">WYBIERZ KATEGORIĘ</h2>
             <div class="cat-grid">
-                <a href="#suplementy" class="cat-card">
-                    <img src="https://images.unsplash.com/photo-1593095948071-474c5cc2989d?q=80&w=2070" alt="Suplementy">
-                    <div class="cat-content">
-                        <h3>SUPLEMENTY</h3>
-                    </div>
-                </a>
-                <a href="#odziez" class="cat-card">
-                    <img src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?q=80&w=2070" alt="Odzież">
-                    <div class="cat-content">
-                        <h3>FIGHT WEAR</h3>
-                    </div>
-                </a>
-                <a href="#walki" class="cat-card">
-                    <img src="https://images.unsplash.com/photo-1591115765373-5207764f72e7?q=80&w=2070" alt="Sporty Walki">
-                    <div class="cat-content">
-                        <h3>SPORTY WALKI</h3>
-                    </div>
-                </a>
+                <div class="cat-card">
+                    <img src="https://images.unsplash.com/photo-1594381898411-846e7d193883?q=80&w=1974" alt="Suplementy">
+                    <div class="cat-content"><h3>SUPLEMENTY</h3></div>
+                </div>
+                <div class="cat-card">
+                    <img src="https://images.unsplash.com/photo-1605296867304-46b52c8b3d37?q=80&w=2070" alt="Fight Wear">
+                    <div class="cat-content"><h3>FIGHT WEAR</h3></div>
+                </div>
+                <div class="cat-card">
+                    <img src="https://images.unsplash.com/photo-1549719386-74dfcbf7dbed?q=80&w=1974" alt="Sporty Walki">
+                    <div class="cat-content"><h3>SPORTY WALKI</h3></div>
+                </div>
             </div>
         </div>
     </section>
 
-    <!-- PRODUKTY: SUPLEMENTY -->
-    <section class="products" id="sklep">
+    <!-- PRODUKTY -->
+    <section class="products">
         <div class="container">
-            <h2 class="section-title" id="suplementy">SUPLEMENTY <span class="neon-text">BESTSELLERY</span></h2>
+            <h2 class="section-title"><span class="neon-text">BESTSELLER</span> SUPLE</h2>
             <div class="product-grid">
-                
-                <!-- PRODUKT 1: TUTAJ WPISZESZ NAZWĘ -->
                 <div class="product-card">
-                    <img src="https://images.unsplash.com/photo-1593095948071-474c5cc2989d?q=80&w=2070" alt="Produkt">
-                    <h3>NAZWA PRODUKTU 1</h3>
-                    <p>WPISZ OPIS: MARKA, SMAK, WAGA. NP. KFD WPC 80 700G CZEKOLADA</p>
-                    <div class="price">99.00 ZŁ</div>
-                    <button class="btn-buy snipcart-add-item"
-                        data-item-id="produkt-1"
-                        data-item-price="99.00"
-                        data-item-url="/borki-team.html"
-                        data-item-name="NAZWA PRODUKTU 1">
-                        DODAJ DO KOSZYKA
-                    </button>
-                </div>
-
-                <!-- PRODUKT 2: TUTAJ WPISZESZ NAZWĘ -->
-                <div class="product-card">
-                    <img src="https://images.unsplash.com/photo-1626202373095-9c6d8b4b1e5a?q=80&w=1974" alt="Produkt">
-                    <h3>NAZWA PRODUKTU 2</h3>
-                    <p>WPISZ OPIS: NP. KREATYNA MONO 500G 7NUTRITION</p>
+                    <img src="https://images.unsplash.com/photo-1593095948071-474c5cc2989d?q=80&w=2070" alt="Kreatyna">
+                    <h3>KREATYNA MONO 500G</h3>
+                    <p>Najczystsza kreatyna Creapure®. +Siła +Masa. 100 porcji.</p>
                     <div class="price">89.00 ZŁ</div>
-                    <button class="btn-buy snipcart-add-item"
-                        data-item-id="produkt-2"
-                        data-item-price="89.00"
-                        data-item-url="/borki-team.html"
-                        data-item-name="NAZWA PRODUKTU 2">
-                        DODAJ DO KOSZYKA
-                    </button>
+                    <button class="btn-buy">DODAJ DO KOSZYKA</button>
                 </div>
-
-                <!-- PRODUKT 3: TUTAJ WPISZESZ NAZWĘ -->
                 <div class="product-card">
-                    <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?q=80&w=2070" alt="Produkt">
-                    <h3>NAZWA PRODUKTU 3</h3>
-                    <p>WPISZ OPIS: NP. PRZEDTRENINGÓWKA SAW 400G</p>
-                    <div class="price">119.00 ZŁ</div>
-                    <button class="btn-buy snipcart-add-item"
-                        data-item-id="produkt-3"
-                        data-item-price="119.00"
-                        data-item-url="/borki-team.html"
-                        data-item-name="NAZWA PRODUKTU 3">
-                        DODAJ DO KOSZYKA
-                    </button>
+                    <img src="https://images.unsplash.com/photo-1579758629938-03607ccdbaba?q=80&w=2070" alt="Białko">
+                    <h3>WHEY PROTEIN 2KG</h3>
+                    <p>Izolat + koncentrat. 80% białka. Smak czekolada/banan.</p>
+                    <div class="price">159.00 ZŁ</div>
+                    <button class="btn-buy">DODAJ DO KOSZYKA</button>
                 </div>
-
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1620916566398-39f1143ab7be?q=80&w=1974" alt="Przedtreningówka">
+                    <h3>PRE-WORKOUT EXTREME</h3>
+                    <p>300mg kofeiny. Beta-alanina. Cytrulina. Moc na 2h treningu.</p>
+                    <div class="price">99.00 ZŁ</div>
+                    <button class="btn-buy">DODAJ DO KOSZYKA</button>
+                </div>
             </div>
         </div>
     </section>
 
-    <!-- PRODUKTY: ODZIEŻ -->
-    <section class="products" id="odziez" style="background: var(--dark);">
+    <!-- TANITA -->
+    <section class="tanita" id="tanita">
         <div class="container">
-            <h2 class="section-title">FIGHT <span class="neon-text">WEAR</span></h2>
-            <div class="product-grid">
-                
-                <div class="product-card">
-                    <img src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?q=80&w=2070" alt="Koszulka">
-                    <h3>KOSZULKA BORKI TEAM</h3>
-                    <p>WPISZ OPIS: TECHNICZNA, ROZMIARY S-XXL</p>
-                    <div class="price">79.00 ZŁ</div>
-                    <button class="btn-buy snipcart-add-item"
-                        data-item-id="koszulka-bt"
-                        data-item-price="79.00"
-                        data-item-url="/borki-team.html"
-                        data-item-name="KOSZULKA BORKI TEAM">
-                        DODAJ DO KOSZYKA
-                    </button>
+            <div class="tanita-grid">
+                <div>
+                    <img src="https://www.tanita.eu/media/catalog/product/cache/1/image/9df78eab33525d08d6e5fb8d27136e95/b/c/bc-545n_1_1.jpg" alt="Tanita BC-545N Analizator Składu Ciała" class="tanita-img">
                 </div>
-
-                <div class="product-card">
-                    <img src="https://images.unsplash.com/photo-1556906781-9a412961c28c?q=80&w=1974" alt="Bluza">
-                    <h3>BLUZA Z KAPTUREM BT</h3>
-                    <p>WPISZ OPIS: GRUBA BAWEŁNA 320G</p>
-                    <div class="price">199.00 ZŁ</div>
-                    <button class="btn-buy snipcart-add-item"
-                        data-item-id="bluza-bt"
-                        data-item-price="199.00"
-                        data-item-url="/borki-team.html"
-                        data-item-name="BLUZA Z KAPTUREM BT">
-                        DODAJ DO KOSZYKA
-                    </button>
+                <div class="tanita-content">
+                    <h2 class="neon-text">ANALIZA TANITA BC-545N</h2>
+                    <div class="tanita-badge">DLA KLIENTÓW SKLEPU - 100% GRATIS</div>
+                    <p><strong>Co to za waga?</strong> Tanita BC-545N to profesjonalny analizator składu ciała używany przez dietetyków i kluby sportowe. Nie mierzy tylko kilogramów.</p>
+                    <p><strong>Co mierzy w 20 sekund:</strong></p>
+                    <ul class="tanita-features">
+                        <li>Procent tkanki tłuszczowej</li>
+                        <li>Masę mięśniową w kg</li>
+                        <li>Nawodnienie organizmu</li>
+                        <li>Masę kostną</li>
+                        <li>Metabolizm spoczynkowy BMR</li>
+                        <li>Wiek metaboliczny</li>
+                        <li>Tłuszcz wisceralny (brzuszny)</li>
+                        <li>Segmentową analizę ciała</li>
+                    </ul>
+                    <p><strong>Jak skorzystać?</strong> Przyjdź do sklepu BORKI TEAM na Os. Borki. Zrób zakupy za min. 50 zł i ważenie masz ZA DARMO. Otrzymasz wydruk + omówienie wyników.</p>
+                    <a href="#kontakt" class="btn btn-primary">UMÓW SIĘ NA POMIAR</a>
                 </div>
-
             </div>
         </div>
     </section>
 
-    <!-- PRODUKTY: SPORTY WALKI -->
-    <section class="products" id="walki">
+    <!-- LOKAL -->
+    <section class="lokal" id="lokal">
         <div class="container">
-            <h2 class="section-title">SPORTY <span class="neon-text">WALKI</span></h2>
-            <div class="product-grid">
-                
-                <div class="product-card">
-                    <img src="https://images.unsplash.com/photo-1591115765373-5207764f72e7?q=80&w=2070" alt="Rękawice">
-                    <h3>RĘKAWICE BOKSERSKIE</h3>
-                    <p>WPISZ OPIS: 10oz/12oz, SKÓRA, MARKA</p>
-                    <div class="price">199.00 ZŁ</div>
-                    <button class="btn-buy snipcart-add-item"
-                        data-item-id="rekawice-1"
-                        data-item-price="199.00"
-                        data-item-url="/borki-team.html"
-                        data-it
+            <h2>ODWIEDŹ NASZ <span class="neon-text">SKLEP STACJONARNY</span></h2>
+            <p>Radom, Osiedle Borki</p>
+            <div class="lokal-address">UL. PRZYKŁADOWA 12, 26-600 RADOM</div>
+            <p>Godziny otwarcia: PON-PT 10:00-18:00 | SOB 10:00-14:00</p>
+            <p>Tel: 500-000-000</p>
+            <a href="#kontakt" class="btn btn-primary" style="margin-top: 30px;">POKAŻ NA MAPIE</a>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer id="kontakt">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>BORKI TEAM</h4>
+                    <p>Suplementy. Fight Wear. Sporty Walki.</p>
+                    <p>Radom - Osiedle Borki</p>
+                </div>
+                <div class="footer-col">
+                    <h4>SKLEP</h4>
+                    <a href="#sklep">Suplementy</a>
+                    <a href="#sklep">Fight Wear</a>
+                    <a href="#sklep">Sporty Walki</a>
+                    <a href="#tanita">Analiza Tanita</a>
+                </div>
+                <div class="footer-col">
+                    <h4>INFO</h4>
+                    <a href="#">Regulamin</a>
+                    <a href="#">Polityka Prywatności</a>
+                    <a href="#">Wysyłka i Zwroty</a>
+                    <a href="#">Kontakt</a>
+                </div>
+                <div class="footer-col">
+                    <h4>KONTAKT</h4>
+                    <p>Tel: 500-000-000</p>
+                    <p>Email: sklep@borkiteam.pl</p>
+                    <p>Os. Borki, Radom</p>
+                    <p>IG: @borki.team.radom</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 BORKI TEAM RADOM. ALL RIGHTS RESERVED. ZROBIONE W RADOMIU.</p>
+            </div>
+        </div>
+    </footer>
