@@ -3,484 +3,339 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>BORKI TEAM | Suplementy, Witaminy, Minerały | Radom Borki</title>
-    <meta name="description" content="BORKI TEAM Radom - Sklep z suplementami. Kreatyna, białka, przedtreningówki, witaminy, shilajit, minerały. Analiza Tanita BC-545N gratis.">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet">
+    <title>BORKI TEAM | Suplementy & Witaminy | Radom</title>
     <style>
-        :root {
-            --black: #010101;
-            --dark: #0D0D0D;
-            --green-neon: #00FF41;
-            --green-dark: #00B82E;
-            --green-glow: rgba(0, 255, 65, 0.4);
-            --white: #F5F5F5;
-            --grey: #1A1A1A;
-        }
-        * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
-            background: var(--black);
-            color: var(--white);
-            font-family: 'Rajdhani', sans-serif;
-            overflow-x: hidden;
+            margin: 0;
+            padding: 0;
+            background: #010101;
+            color: #F5F5F5;
+            font-family: Arial, sans-serif;
         }
-        h1, h2, h3, .logo {
-            font-family: 'Orbitron', sans-serif;
-            text-transform: uppercase;
-        }
-        .container { max-width: 1400px; margin: 0 auto; padding: 0 20px; }
-        .neon-text {
-            color: var(--green-neon);
-            text-shadow: 0 0 5px var(--green-neon), 0 0 10px var(--green-neon), 0 0 20px var(--green-neon), 0 0 40px var(--green-dark);
-        }
-        header {
-            background: rgba(1,1,1,0.9);
-            backdrop-filter: blur(10px);
-            position: fixed;
-            width: 100%;
+        .header {
+            background: #000;
+            border-bottom: 3px solid #00FF41;
+            padding: 20px 0;
+            text-align: center;
+            position: sticky;
             top: 0;
             z-index: 1000;
-            border-bottom: 2px solid var(--green-neon);
-            box-shadow: 0 5px 20px var(--green-glow);
         }
-        nav {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 20px 0;
-        }
-        .logo { font-size: 36px; font-weight: 900; }
-        .logo span { color: var(--green-neon); }
-        .nav-links a {
-            color: var(--white);
-            text-decoration: none;
-            margin-left: 35px;
-            font-weight: 700;
-            font-size: 18px;
-            transition: 0.3s;
-        }
-        .nav-links a:hover {
-            color: var(--green-neon);
-            text-shadow: 0 0 10px var(--green-neon);
-        }
-        .cart-btn {
-            background: transparent;
-            border: 2px solid var(--green-neon);
-            color: var(--green-neon);
-            padding: 12px 25px;
-            font-weight: 700;
-            cursor: pointer;
-            transition: 0.3s;
-            font-family: 'Orbitron', sans-serif;
-        }
-        .cart-btn:hover {
-            background: var(--green-neon);
-            color: var(--black);
-            box-shadow: 0 0 20px var(--green-glow);
+        .logo {
+            font-size: 40px;
+            font-weight: bold;
+            color: #00FF41;
         }
         .hero {
-            height: 100vh;
-            background: linear-gradient(rgba(1,1,1,0.8), rgba(1,1,1,0.9)), url('https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?q=80&w=2070') center/cover;
-            display: flex;
-            align-items: center;
             text-align: center;
-            padding-top: 80px;
-            position: relative;
+            padding: 100px 20px;
         }
-        .hero::before {
-            content: '';
-            position: absolute;
-            top: 0; left: 0; right: 0; bottom: 0;
-            background: repeating-linear-gradient(0deg, transparent 2px, rgba(0,255,65,0.03) 2px, rgba(0,255,65,0.03) 4px);
-            pointer-events: none;
+        .hero h1 {
+            font-size: 60px;
+            color: #00FF41;
+            margin: 0;
         }
-        .hero h1 { font-size: 90px; margin-bottom: 20px; line-height: 1; }
-        .hero h1 span { color: var(--green-neon); }
         .hero p {
-            font-size: 22px;
-            margin-bottom: 40px;
-            max-width: 800px;
-            margin-left: auto;
-            margin-right: auto;
-            font-weight: 600;
+            font-size: 20px;
+            margin: 20px 0;
         }
-        .hero-buttons { display: flex; gap: 25px; justify-content: center; flex-wrap: wrap; }
         .btn {
-            padding: 18px 35px;
+            display: inline-block;
+            background: #00FF41;
+            color: #000;
+            padding: 15px 30px;
             text-decoration: none;
-            font-weight: 700;
-            font-family: 'Orbitron', sans-serif;
-            transition: 0.3s;
+            font-weight: bold;
+            margin: 10px;
+            cursor: pointer;
             border: none;
-            cursor: pointer;
-            text-transform: uppercase;
-            font-size: 16px;
         }
-        .btn-primary {
-            background: var(--green-neon);
-            color: var(--black);
-            box-shadow: 0 0 20px var(--green-glow);
-        }
-        .btn-primary:hover {
-            transform: scale(1.05);
-            box-shadow: 0 0 40px var(--green-glow);
-        }
-        .btn-secondary {
+        .btn-filter {
             background: transparent;
-            border: 2px solid var(--white);
-            color: var(--white);
-        }
-        .btn-secondary:hover { background: var(--white); color: var(--black); }
-        .dual { background: var(--green-neon); color: var(--black); padding: 60px 0; }
-        .dual-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 0;
-            text-align: center;
-        }
-        .dual-item { padding: 40px; }
-        .dual-item:first-child { border-right: 3px solid var(--black); }
-        .dual-item h3 { font-size: 40px; margin-bottom: 15px; color: var(--black); }
-        .dual-item p { font-size: 18px; font-weight: 700; }
-        .categories { padding: 100px 0; background: var(--dark); }
-        .section-title { text-align: center; font-size: 60px; margin-bottom: 20px; }
-        .section-sub { text-align: center; font-size: 20px; color: #aaa; margin-bottom: 70px; }
-        .cat-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 30px;
-        }
-        .cat-card {
-            position: relative;
-            height: 350px;
-            overflow: hidden;
+            border: 2px solid #00FF41;
+            color: #00FF41;
+            padding: 12px 25px;
+            margin: 5px;
             cursor: pointer;
-            border: 2px solid transparent;
-            transition: 0.4s;
+            font-weight: bold;
         }
-        .cat-card:hover {
-            border: 2px solid var(--green-neon);
-            box-shadow: 0 0 30px var(--green-glow);
-            transform: translateY(-10px);
+        .btn-filter.active, .btn-filter:hover {
+            background: #00FF41;
+            color: #000;
         }
-        .cat-card img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            filter: brightness(0.4);
-            transition: 0.4s;
+        .section {
+            padding: 60px 20px;
+            max-width: 1400px;
+            margin: 0 auto;
         }
-        .cat-card:hover img {
-            filter: brightness(0.6);
-            transform: scale(1.1);
+        .section h2 {
+            text-align: center;
+            font-size: 40px;
+            color: #00FF41;
+            margin-bottom: 20px;
         }
-        .cat-content {
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            right: 0;
-            padding: 30px;
-            background: linear-gradient(transparent, rgba(1,1,1,0.9));
+        .filter-box {
+            text-align: center;
+            margin-bottom: 40px;
         }
-        .cat-content h3 { font-size: 28px; color: var(--green-neon); }
-        .cat-content p { font-size: 14px; color: #ccc; margin-top: 10px; }
-        .products { padding: 100px 0; background: var(--black); }
-        .product-grid {
+        .grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 35px;
+            gap: 30px;
         }
-        .product-card {
-            background: var(--grey);
-            padding: 25px;
+        .card {
+            background: #1A1A1A;
+            padding: 20px;
             text-align: center;
-            border: 1px solid var(--dark);
-            transition: 0.4s;
-            position: relative;
+            border: 2px solid #00FF41;
+            display: none;
         }
-        .product-card::before {
-            content: '';
-            position: absolute;
-            top: 0; left: 0; right: 0; bottom: 0;
-            border: 2px solid transparent;
-            transition: 0.4s;
-            pointer-events: none;
-        }
-        .product-card:hover::before {
-            border: 2px solid var(--green-neon);
-            box-shadow: 0 0 25px var(--green-glow);
-        }
-        .product-card:hover { transform: translateY(-8px); }
-        .product-card img {
+        .card.show { display: block; }
+        .card img {
             width: 100%;
-            height: 280px;
+            height: 250px;
             object-fit: cover;
-            margin-bottom: 20px;
         }
-        .product-card h3 { font-size: 22px; margin-bottom: 10px; color: var(--white); min-height: 50px; }
-        .product-card p { color: #aaa; margin-bottom: 15px; min-height: 40px; font-size: 15px; }
+        .card h3 {
+            color: #00FF41;
+            font-size: 22px;
+        }
         .price {
-            font-size: 32px;
-            color: var(--green-neon);
-            font-weight: 900;
-            margin: 20px 0;
-            font-family: 'Orbitron', sans-serif;
+            font-size: 30px;
+            color: #00FF41;
+            font-weight: bold;
+            margin: 15px 0;
         }
-        .btn-buy {
-            background: transparent;
-            border: 2px solid var(--green-neon);
-            color: var(--green-neon);
-            padding: 15px;
-            width: 100%;
-            font-weight: 700;
-            font-family: 'Orbitron', sans-serif;
-            cursor: pointer;
-            transition: 0.3s;
+        .tanita {
+            background: #0D0D0D;
+            padding: 60px 20px;
         }
-        .btn-buy:hover {
-            background: var(--green-neon);
-            color: var(--black);
-            box-shadow: 0 0 20px var(--green-glow);
-        }
-        .tanita { padding: 120px 0; background: var(--dark); position: relative; }
-        .tanita-grid {
+        .tanita-box {
+            max-width: 1000px;
+            margin: 0 auto;
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 60px;
+            gap: 40px;
             align-items: center;
         }
-        .tanita-img {
-            border: 3px solid var(--green-neon);
-            box-shadow: 0 0 40px var(--green-glow);
+        .tanita-box img {
             width: 100%;
-            border-radius: 10px;
+            border: 3px solid #00FF41;
         }
-        .tanita-content h2 { font-size: 55px; margin-bottom: 25px; }
-        .tanita-content p { font-size: 20px; line-height: 1.7; margin-bottom: 20px; }
-        .tanita-badge {
-            display: inline-block;
-            background: var(--green-neon);
-            color: var(--black);
-            padding: 12px 25px;
-            font-weight: 900;
-            font-size: 18px;
-            margin: 20px 0;
-            font-family: 'Orbitron', sans-serif;
-        }
-        .tanita-features { margin-top: 30px; }
-        .tanita-features li {
-            font-size: 18px;
-            margin-bottom: 15px;
+        .tanita-box ul {
             list-style: none;
-            padding-left: 30px;
-            position: relative;
+            padding: 0;
         }
-        .tanita-features li::before {
-            content: '►';
-            position: absolute;
-            left: 0;
-            color: var(--green-neon);
-            font-weight: 900;
-            font-size: 16px;
+        .tanita-box li {
+            margin: 10px 0;
+            font-size: 18px;
         }
-        .lokal { padding: 120px 0; background: var(--black); text-align: center; }
-        .lokal h2 { font-size: 60px; margin-bottom: 30px; }
-        .lokal p { font-size: 24px; margin-bottom: 15px; }
-        .lokal-address {
-            font-size: 32px;
-            color: var(--green-neon);
-            font-weight: 700;
-            margin: 30px 0;
+        .tanita-box li:before {
+            content: "> ";
+            color: #00FF41;
+            font-weight: bold;
         }
-        footer {
-            background: var(--dark);
-            padding: 60px 0 30px;
-            border-top: 2px solid var(--green-neon);
+        .gratis {
+            background: #00FF41;
+            color: #000;
+            padding: 10px 20px;
+            display: inline-block;
+            font-weight: bold;
+            margin: 20px 0;
         }
-        .footer-grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 40px;
-            margin-bottom: 50px;
-        }
-        .footer-col h4 {
-            color: var(--green-neon);
-            font-size: 22px;
-            margin-bottom: 20px;
-        }
-        .footer-col a, .footer-col p {
-            color: #aaa;
-            text-decoration: none;
-            display: block;
-            margin-bottom: 12px;
-            transition: 0.3s;
-        }
-        .footer-col a:hover { color: var(--green-neon); }
-        .footer-bottom {
+        .footer {
+            background: #000;
             text-align: center;
-            padding-top: 30px;
-            border-top: 1px solid var(--grey);
-            color: #666;
+            padding: 40px 20px;
+            border-top: 3px solid #00FF41;
         }
-        @media (max-width: 992px) {
-            .hero h1 { font-size: 60px; }
-            .cat-grid { grid-template-columns: 1fr; }
-            .tanita-grid { grid-template-columns: 1fr; }
-            .dual-grid { grid-template-columns: 1fr; }
-            .dual-item:first-child { border-right: none; border-bottom: 3px solid var(--black); }
-            .footer-grid { grid-template-columns: 1fr 1fr; }
-            .nav-links { display: none; }
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 40px; }
+            .tanita-box { grid-template-columns: 1fr; }
         }
     </style>
 </head>
 <body>
-    <header>
-        <div class="container">
-            <nav>
-                <div class="logo">BORKI <span>TEAM</span></div>
-                <div class="nav-links">
-                    <a href="#start">START</a>
-                    <a href="#masa">NA MASĘ</a>
-                    <a href="#zdrowie">WITAMINY</a>
-                    <a href="#tanita">TANITA</a>
-                    <a href="#kontakt">KONTAKT</a>
-                </div>
-                <button class="cart-btn">KOSZYK 0</button>
-            </nav>
-        </div>
-    </header>
 
-    <section class="hero" id="start">
-        <div class="container">
-            <h1>BORKI <span>TEAM</span></h1>
-            <p>SUPLEMENTY NA MASĘ I SIŁĘ | WITAMINY | MINERAŁY | SHILAJIT | ANALIZA TANITA BC-545N</p>
-            <div class="hero-buttons">
-                <a href="#masa" class="btn btn-primary">SUPLE NA SIŁOWNIĘ</a>
-                <a href="#zdrowie" class="btn btn-secondary">WITAMINY I ZDROWIE</a>
+    <div class="header">
+        <div class="logo">BORKI TEAM</div>
+    </div>
+
+    <div class="hero">
+        <h1>BORKI TEAM</h1>
+        <p>SUPLEMENTY NA MASĘ I SIŁĘ | WITAMINY | MINERAŁY | SHILAJIT</p>
+        <a href="#sklep" class="btn">ZOBACZ SUPLE</a>
+    </div>
+
+    <div class="section" id="sklep">
+        <h2>NASZE SUPLEMENTY</h2>
+        
+        <div class="filter-box">
+            <button class="btn-filter active" onclick="filterProducts('all')">WSZYSTKIE</button>
+            <button class="btn-filter" onclick="filterProducts('kreatyna')">KREATYNA</button>
+            <button class="btn-filter" onclick="filterProducts('bialko')">BIAŁKA</button>
+            <button class="btn-filter" onclick="filterProducts('przedtrening')">PRZEDTRENINGÓWKI</button>
+            <button class="btn-filter" onclick="filterProducts('witaminy')">WITAMINY</button>
+            <button class="btn-filter" onclick="filterProducts('mineraly')">MINERAŁY</button>
+            <button class="btn-filter" onclick="filterProducts('zdrowie')">ZDROWIE</button>
+        </div>
+
+        <div class="grid">
+            <!-- KREATYNA -->
+            <div class="card kreatyna show">
+                <img src="https://images.unsplash.com/photo-1593095948071-474c5cc2989d?q=80&w=800" alt="Kreatyna">
+                <h3>KREATYNA CREAPURE 500G</h3>
+                <p>Najczystsza forma. 100 porcji. +Siła +Masa +Regeneracja.</p>
+                <div class="price">89.00 ZŁ</div>
+            </div>
+            <div class="card kreatyna show">
+                <img src="https://images.unsplash.com/photo-1593095948071-474c5cc2989d?q=80&w=800" alt="Kreatyna HCL">
+                <h3>KREATYNA HCL 300G</h3>
+                <p>Lepsza rozpuszczalność. Bez retencji wody. 100 porcji.</p>
+                <div class="price">109.00 ZŁ</div>
+            </div>
+
+            <!-- BIAŁKA -->
+            <div class="card bialko show">
+                <img src="https://images.unsplash.com/photo-1612532275214-e4ca76d0e4d1?q=80&w=800" alt="WPC">
+                <h3>WHEY WPC 80 2KG</h3>
+                <p>Koncentrat 80% białka. Smak: czekolada, wanilia, truskawka.</p>
+                <div class="price">159.00 ZŁ</div>
+            </div>
+            <div class="card bialko show">
+                <img src="https://images.unsplash.com/photo-1579758629938-03607ccdbaba?q=80&w=800" alt="WPI">
+                <h3>WHEY ISOLATE 2KG</h3>
+                <p>Izolat 90% białka. Zero cukru i laktozy. Dla wrażliwych.</p>
+                <div class="price">189.00 ZŁ</div>
+            </div>
+            <div class="card bialko show">
+                <img src="https://images.unsplash.com/photo-1612532275214-e4ca76d0e4d1?q=80&w=800" alt="Kazeina">
+                <h3>KAZEINA MICELARNA 1KG</h3>
+                <p>Białko nocne. Wchłania się 8h. Antykatabolizm.</p>
+                <div class="price">99.00 ZŁ</div>
+            </div>
+
+            <!-- PRZEDTRENINGÓWKI -->
+            <div class="card przedtrening show">
+                <img src="https://images.unsplash.com/photo-1620916566398-39f1143ab7be?q=80&w=800" alt="Pre-Workout">
+                <h3>PRE-WORKOUT KILLER</h3>
+                <p>400mg kofeiny. DMHA. Beta-alanina 4g. Dla hardkorów.</p>
+                <div class="price">119.00 ZŁ</div>
+            </div>
+            <div class="card przedtrening show">
+                <img src="https://images.unsplash.com/photo-1620916566398-39f1143ab7be?q=80&w=800" alt="Pre-Workout">
+                <h3>POMPA EXTREME V2</h3>
+                <p>Cytrulina 8g + AAKG 5g. Żyły jak kable. Bez stimów.</p>
+                <div class="price">99.00 ZŁ</div>
+            </div>
+
+            <!-- WITAMINY -->
+            <div class="card witaminy show">
+                <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?q=80&w=800" alt="Witamina D3 K2">
+                <h3>WITAMINA D3 5000 + K2 MK7</h3>
+                <p>5000 IU D3 + 100mcg K2. Kości, odporność, testosteron.</p>
+                <div class="price">49.00 ZŁ</div>
+            </div>
+            <div class="card witaminy show">
+                <img src="https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?q=80&w=800" alt="Witamina C">
+                <h3>WITAMINA C 1000MG 100KAPS</h3>
+                <p>Buforowana. + Bioflawonoidy. Odporność, kolagen, antyoksydant.</p>
+                <div class="price">39.00 ZŁ</div>
+            </div>
+
+            <!-- MINERAŁY -->
+            <div class="card mineraly show">
+                <img src="https://images.unsplash.com/photo-1584362917165-526a968579e8?q=80&w=800" alt="Shilajit">
+                <h3>SHILAJIT HIMALAYSKI 50G</h3>
+                <p>Żywica mumio. 85+ minerałów. +Testosteron +Energia +Libido.</p>
+                <div class="price">129.00 ZŁ</div>
+            </div>
+            <div class="card mineraly show">
+                <img src="https://images.unsplash.com/photo-1607619056574-7b8d3ee536b2?q=80&w=800" alt="Magnez">
+                <h3>MAGNEZ CHELAT + B6 120KAPS</h3>
+                <p>Diglicynian magnezu. Sen, skurcze, stres, regeneracja.</p>
+                <div class="price">59.00 ZŁ</div>
+            </div>
+            <div class="card mineraly show">
+                <img src="https://images.unsplash.com/photo-1471864190281-a93a3070b6de?q=80&w=800" alt="Cynk">
+                <h3>CYNK PIKOLINIAN 50MG</h3>
+                <p>Najlepsza forma cynku. Testosteron, skóra, włosy, odporność.</p>
+                <div class="price">39.00 ZŁ</div>
+            </div>
+
+            <!-- ZDROWIE -->
+            <div class="card zdrowie show">
+                <img src="https://images.unsplash.com/photo-1559757148-5c350d0d3c56?q=80&w=2089" alt="Ashwagandha">
+                <h3>ASHWAGANDHA KSM-66 600MG</h3>
+                <p>Adaptogen. -Kortyzol -Stres +Sen +Testosteron +Libido.</p>
+                <div class="price">69.00 ZŁ</div>
+            </div>
+            <div class="card zdrowie show">
+                <img src="https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?q=80&w=800" alt="Omega 3">
+                <h3>OMEGA-3 1000MG 120KAPS</h3>
+                <p>EPA 180mg + DHA 120mg. Serce, mózg, stawy, redukcja stanów zapalnych.</p>
+                <div class="price">79.00 ZŁ</div>
             </div>
         </div>
-    </section>
+    </div>
 
-    <section class="dual">
-        <div class="container">
-            <div class="dual-grid">
-                <div class="dual-item">
-                    <h3>SKLEP STACJONARNY</h3>
-                    <p>Radom, Osiedle Borki. Przyjdź, doradzimy. Pełna analiza Tanita.</p>
-                </div>
-                <div class="dual-item">
-                    <h3>SKLEP ONLINE 24/7</h3>
-                    <p>Wysyłka w 24h. Płatność BLIK, karta, pobranie. Cała Polska.</p>
-                </div>
+    <div class="tanita" id="tanita">
+        <div class="tanita-box">
+            <div>
+                <img src="https://www.tanita.eu/media/catalog/product/cache/1/image/9df78eab33525d08d6e5fb8d27136e95/b/c/bc-545n_1_1.jpg" alt="Tanita BC-545N">
+            </div>
+            <div>
+                <h2>ANALIZA TANITA BC-545N</h2>
+                <div class="gratis">DLA KLIENTÓW SKLEPU - 100% GRATIS</div>
+                <p><strong>Co to za waga?</strong> Tanita BC-545N to profesjonalny analizator składu ciała używany przez dietetyków i kluby MMA.</p>
+                <p><strong>Co mierzy w 20 sekund:</strong></p>
+                <ul>
+                    <li>Procent tkanki tłuszczowej</li>
+                    <li>Masę mięśniową w kg</li>
+                    <li>Nawodnienie organizmu</li>
+                    <li>Masę kostną</li>
+                    <li>Metabolizm spoczynkowy BMR</li>
+                    <li>Wiek metaboliczny</li>
+                    <li>Tłuszcz wisceralny</li>
+                    <li>Segmentową analizę ciała</li>
+                </ul>
+                <p><strong>Jak skorzystać?</strong> Przyjdź do BORKI TEAM na Os. Borki. Zakupy za min. 50 zł = ważenie ZA DARMO.</p>
             </div>
         </div>
-    </section>
+    </div>
 
-    <!-- KATEGORIE ROZBUDOWANE -->
-    <section class="categories">
-        <div class="container">
-            <h2 class="section-title neon-text">KATEGORIE SUPLEMENTÓW</h2>
-            <p class="section-sub">WSZYSTKO CZEGO POTRZEBUJESZ DO BUDOWY FORMY I ZDROWIA</p>
-            <div class="cat-grid">
-                <div class="cat-card">
-                    <img src="https://images.unsplash.com/photo-1593095948071-474c5cc2989d?q=80&w=1974" alt="Kreatyna">
-                    <div class="cat-content"><h3>KREATYNA</h3><p>Mono, HCL, Stacki</p></div>
-                </div>
-                <div class="cat-card">
-                    <img src="https://images.unsplash.com/photo-1579758629938-03607ccdbaba?q=80&w=2070" alt="Białka">
-                    <div class="cat-content"><h3>BIAŁKA</h3><p>WPC, WPI, Izolaty, Kazeina</p></div>
-                </div>
-                <div class="cat-card">
-                    <img src="https://images.unsplash.com/photo-1620916566398-39f1143ab7be?q=80&w=1974" alt="Przedtreningówki">
-                    <div class="cat-content"><h3>PRZEDTRENINGÓWKI</h3><p>Pompa, Energia, Focus</p></div>
-                </div>
-                <div class="cat-card">
-                    <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?q=80&w=2070" alt="Witaminy">
-                    <div class="cat-content"><h3>WITAMINY</h3><p>D3+K2, C, B-Complex, Multi</p></div>
-                </div>
-                <div class="cat-card">
-                    <img src="https://images.unsplash.com/photo-1584362917165-526a968579e8?q=80&w=2070" alt="Minerały">
-                    <div class="cat-content"><h3>MINERAŁY</h3><p>Magnez, Cynk, Shilajit, Bor</p></div>
-                </div>
-                <div class="cat-card">
-                    <img src="https://images.unsplash.com/photo-1607619056574-7b8d3ee536b2?q=80&w=2070" alt="Zdrowie">
-                    <div class="cat-content"><h3>ZDROWIE</h3><p>Ashwagandha, Omega-3, Stawy</p></div>
-                </div>
-            </div>
-        </div>
-    </section>
+    <div class="footer">
+        <h3>BORKI TEAM RADOM</h3>
+        <p>Os. Borki, Radom | Tel: 500-000-000</p>
+        <p>SUPLEMENTY | WITAMINY | MINERAŁY | ZDROWIE</p>
+        <p>© 2026 BORKI TEAM. ALL RIGHTS RESERVED.</p>
+    </div>
 
-    <!-- SEKCJA 1: MASA SIŁA -->
-    <section class="products" id="masa">
-        <div class="container">
-            <h2 class="section-title"><span class="neon-text">MASA I SIŁA</span></h2>
-            <p class="section-sub">KREATYNA / BIAŁKA / PRZEDTRENINGÓWKI / GAINERY</p>
-            <div class="product-grid">
-                <div class="product-card">
-                    <img src="https://images.unsplash.com/photo-1593095948071-474c5cc2989d?q=80&w=2070" alt="Kreatyna">
-                    <h3>KREATYNA CREAPURE 500G</h3>
-                    <p>Najczystsza forma. 100 porcji. +Siła +Masa +Regeneracja.</p>
-                    <div class="price">89.00 ZŁ</div>
-                    <button class="btn-buy">DODAJ DO KOSZYKA</button>
-                </div>
-                <div class="product-card">
-                    <img src="https://images.unsplash.com/photo-1579758629938-03607ccdbaba?q=80&w=2070" alt="Białko">
-                    <h3>WHEY ISOLATE 2KG</h3>
-                    <p>Izolat 90% białka. Zero cukru. Smak: czekolada, wanilia, truskawka.</p>
-                    <div class="price">189.00 ZŁ</div>
-                    <button class="btn-buy">DODAJ DO KOSZYKA</button>
-                </div>
-                <div class="product-card">
-                    <img src="https://images.unsplash.com/photo-1620916566398-39f1143ab7be?q=80&w=1974" alt="Przedtreningówka">
-                    <h3>PRE-WORKOUT KILLER</h3>
-                    <p>400mg kofeiny. DMHA. Beta-alanina 4g. Dla zaawansowanych.</p>
-                    <div class="price">119.00 ZŁ</div>
-                    <button class="btn-buy">DODAJ DO KOSZYKA</button>
-                </div>
-                <div class="product-card">
-                    <img src="https://images.unsplash.com/photo-1595078475328-1ab86aba3a8a?q=80&w=2070" alt="Gainer">
-                    <h3>MASS GAINER 5KG</h3>
-                    <p>1250 kcal w porcji. Węgle + Białko. Dla hardgainerów.</p>
-                    <div class="price">149.00 ZŁ</div>
-                    <button class="btn-buy">DODAJ DO KOSZYKA</button>
-                </div>
-                <div class="product-card">
-                    <img src="https://images.unsplash.com/photo-1605296867304-46b52c8b3d37?q=80&w=2070" alt="BCAA">
-                    <h3>BCAA 2:1:1 500G</h3>
-                    <p>Leucyna, Izoleucyna, Walina. Antykatabolik. Smak cytryna.</p>
-                    <div class="price">79.00 ZŁ</div>
-                    <button class="btn-buy">DODAJ DO KOSZYKA</button>
-                </div>
-                <div class="product-card">
-                    <img src="https://images.unsplash.com/photo-1612532275214-e4ca76d0e4d1?q=80&w=1974" alt="Kazeina">
-                    <h3>KAZEINA MICELARNA 1KG</h3>
-                    <p>Białko nocne. Wchłania się 8h. Antykatabolizm w nocy.</p>
-                    <div class="price">99.00 ZŁ</div>
-                    <button class="btn-buy">DODAJ DO KOSZYKA</button>
-                </div>
-            </div>
-        </div>
-    </section>
+    <script>
+        function filterProducts(category) {
+            let cards = document.querySelectorAll('.card');
+            let buttons = document.querySelectorAll('.btn-filter');
+            
+            buttons.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            cards.forEach(card => {
+                if (category === 'all') {
+                    card.classList.add('show');
+                } else {
+                    if (card.classList.contains(category)) {
+                        card.classList.add('show');
+                    } else {
+                        card.classList.remove('show');
+                    }
+                }
+            });
+        }
+        // Pokaz wszystko na start
+        window.onload = function() {
+            document.querySelectorAll('.card').forEach(card => card.classList.add('show'));
+        }
+    </script>
 
-    <!-- SEKCJA 2: WITAMINY ZDROWIE -->
-    <section class="products" id="zdrowie" style="background: var(--dark);">
-        <div class="container">
-            <h2 class="section-title"><span class="neon-text">WITAMINY I ZDROWIE</span></h2>
-            <p class="section-sub">ODPORNOŚĆ / TESTOSTERON / STAWY / SEN / ENERGIA</p>
-            <div class="product-grid">
-                <div class="product-card">
-                    <img src="https://images.unsplash.com/photo-1584362917165-526a968579e8?q=80&w=2070" alt="Shilajit">
-                    <h3>SHILAJIT HIMALAYSKI 50G</h3>
-                    <p>Żywica mumio. 85+ minerałów. +Testosteron +Energia +Libido.</p>
-                    <div class="price">129.00 ZŁ</div>
-                    <button class="btn-buy">DODAJ DO KOSZYKA</button>
-                </div>
-                <div class="product-card">
-                    <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?q=80&w=2070" alt="Witamina D3 K2">
-                    <h3>WITAMINA D3 5000 + K2 MK7</h3>
-                    <p>5000 IU D3 + 100mcg K2. Kości, zęby, odporność, testosteron.</p>
-                    <div class="price">49.00 ZŁ</div>
-                    <button class="btn-buy">DODAJ DO KOSZYKA</button>
-                </div>
-                <div class="product-card">
-                    <img src="https://images.unsplash.com/photo-1607619056574-7b8d3ee536b2?q=80&w=2070" alt="Magnez">
+</body>
+</html>
